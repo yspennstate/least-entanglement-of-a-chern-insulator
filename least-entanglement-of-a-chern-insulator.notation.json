@@ -1,0 +1,548 @@
+{
+  "labels": {
+    "cor:entropy": [
+      "2",
+      "2",
+      "thm.2"
+    ],
+    "def:Gamma": [
+      "2",
+      "4",
+      "section*.11"
+    ],
+    "def:Pprime": [
+      "2",
+      "4",
+      "section*.8"
+    ],
+    "def:Q": [
+      "4",
+      "8",
+      "section*.20"
+    ],
+    "def:T": [
+      "1",
+      "2",
+      "section*.3"
+    ],
+    "def:UV": [
+      "3",
+      "6",
+      "section*.15"
+    ],
+    "def:W": [
+      "6",
+      "14",
+      "section*.35"
+    ],
+    "def:aj": [
+      "2",
+      "4",
+      "section*.9"
+    ],
+    "def:beta": [
+      "5",
+      "10",
+      "section*.26"
+    ],
+    "def:chi": [
+      "3",
+      "6",
+      "section*.14"
+    ],
+    "def:cn": [
+      "3",
+      "5",
+      "section*.12"
+    ],
+    "def:ell": [
+      "6",
+      "11",
+      "section*.28"
+    ],
+    "def:eps": [
+      "4",
+      "9",
+      "section*.22"
+    ],
+    "def:eta": [
+      "3",
+      "6",
+      "section*.17"
+    ],
+    "def:f0": [
+      "4",
+      "8",
+      "section*.21"
+    ],
+    "def:hof": [
+      "6",
+      "14",
+      "section*.33"
+    ],
+    "def:levels": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "def:psi": [
+      "3",
+      "6",
+      "section*.13"
+    ],
+    "def:setting": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "eq:C": [
+      "1.2",
+      "1",
+      "equation.1.2"
+    ],
+    "eq:CT": [
+      "3.2",
+      "5",
+      "equation.3.2"
+    ],
+    "eq:HS": [
+      "3.10",
+      "6",
+      "equation.3.10"
+    ],
+    "eq:K": [
+      "3.6",
+      "6",
+      "equation.3.6"
+    ],
+    "eq:KL": [
+      "3.9",
+      "6",
+      "equation.3.9"
+    ],
+    "eq:M": [
+      "1.3",
+      "1",
+      "equation.1.3"
+    ],
+    "eq:Mstar": [
+      "3.13",
+      "7",
+      "equation.3.13"
+    ],
+    "eq:Sinf": [
+      "4.6",
+      "8",
+      "equation.4.6"
+    ],
+    "eq:TT": [
+      "2.1",
+      "4",
+      "equation.2.1"
+    ],
+    "eq:beb": [
+      "6.2",
+      "13",
+      "equation.6.2"
+    ],
+    "eq:coarea": [
+      "2.2",
+      "4",
+      "equation.2.2"
+    ],
+    "eq:decay": [
+      "1.1",
+      "1",
+      "equation.1.1"
+    ],
+    "eq:energy": [
+      "4.10",
+      "9",
+      "equation.4.10"
+    ],
+    "eq:fcs": [
+      "4.7",
+      "8",
+      "equation.4.7"
+    ],
+    "eq:perim": [
+      "4.2",
+      "8",
+      "equation.4.2"
+    ],
+    "eq:pump": [
+      "4.11",
+      "10",
+      "equation.4.11"
+    ],
+    "eq:pumpstates": [
+      "5.1",
+      "10",
+      "equation.5.1"
+    ],
+    "eq:qwz": [
+      "6.1",
+      "11",
+      "equation.6.1"
+    ],
+    "eq:s": [
+      "1.4",
+      "2",
+      "equation.1.4"
+    ],
+    "eq:sylvester": [
+      "4.1",
+      "8",
+      "equation.4.1"
+    ],
+    "eq:upper": [
+      "7.1",
+      "17",
+      "equation.7.1"
+    ],
+    "eq:w": [
+      "3.5",
+      "6",
+      "equation.3.5"
+    ],
+    "lem:edge": [
+      "6",
+      "5",
+      "thm.6"
+    ],
+    "lem:local": [
+      "5",
+      "5",
+      "thm.5"
+    ],
+    "sec:angles": [
+      "2",
+      "4",
+      "section.2"
+    ],
+    "sec:cons": [
+      "4",
+      "8",
+      "section.4"
+    ],
+    "sec:exp": [
+      "7",
+      "16",
+      "section.7"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:num": [
+      "6",
+      "11",
+      "section.6"
+    ],
+    "sec:proof": [
+      "3",
+      "5",
+      "section.3"
+    ],
+    "sec:sharp": [
+      "5",
+      "10",
+      "section.5"
+    ],
+    "thm:main": [
+      "1",
+      "2",
+      "thm.1"
+    ],
+    "thm:sharp": [
+      "3",
+      "3",
+      "thm.3"
+    ]
+  },
+  "pdf": "0c1eaf420cb1b416d15d4aec400f230aa469ba1cd5b7e60377b07211a33ca408",
+  "review": {
+    "items": {
+      "70:C_c^\\infty": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 5
+      },
+      "70:L^{-1}": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 11
+      },
+      "70:M^2": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 6
+      },
+      "70:O": {
+        "reason": "Landau symbol for the order, standard notation",
+        "row": 0
+      },
+      "70:P^2": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 3
+      },
+      "70:\\bar": {
+        "reason": "bar over the derivative of an almost analytic function, standard notation",
+        "row": 0
+      },
+      "70:\\beta'": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 44
+      },
+      "70:\\chi^2": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 26
+      },
+      "70:\\chi_L^2": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 26
+      },
+      "70:\\lambda'": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 9
+      },
+      "70:\\mathbbC^N": {
+        "reason": "complex space of dimension N, standard notation",
+        "row": 0
+      },
+      "70:\\mathbbR": {
+        "reason": "the set of real numbers, standard notation",
+        "row": 0
+      },
+      "70:\\mathbbZ": {
+        "reason": "the set of integers, standard notation",
+        "row": 0
+      },
+      "70:\\mathbbZ^2": {
+        "reason": "the square lattice of sites, standard notation",
+        "row": 0
+      },
+      "70:\\mathbbZ_2": {
+        "reason": "the group with two elements, standard notation",
+        "row": 0
+      },
+      "70:\\operatorname{Im}": {
+        "reason": "imaginary part of a number, standard notation",
+        "row": 0
+      },
+      "70:\\operatorname{Re}": {
+        "reason": "real part of a number, standard notation",
+        "row": 0
+      },
+      "70:\\operatorname{Tr}": {
+        "reason": "trace of an operator, standard notation",
+        "row": 0
+      },
+      "70:\\operatorname{Var}": {
+        "reason": "variance of a random number, standard notation",
+        "row": 0
+      },
+      "70:\\operatorname{erfc}": {
+        "reason": "complementary error function, standard notation",
+        "row": 0
+      },
+      "70:\\pi": {
+        "reason": "the number pi, standard notation everywhere",
+        "row": 0
+      },
+      "70:\\psi_p^2": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 24
+      },
+      "70:\\rho'": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 23
+      },
+      "70:\\sigma": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 49
+      },
+      "70:\\zeta_{x+1}": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 45
+      },
+      "70:a'": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 13
+      },
+      "70:a_j'": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 13
+      },
+      "70:c'": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 4
+      },
+      "70:d": {
+        "reason": "distance defined in the same sentence",
+        "row": 0
+      },
+      "70:d^{-n}": {
+        "reason": "power of the distance d that is defined in the same sentence",
+        "row": 0
+      },
+      "70:e": {
+        "reason": "base of the natural logarithm, standard notation",
+        "row": 0
+      },
+      "70:e^{-\\kappa|r-r'|}": {
+        "reason": "exponential function with an argument written from listed symbols",
+        "row": 0
+      },
+      "70:e^{-tH}": {
+        "reason": "exponential function with an argument written from listed symbols",
+        "row": 0
+      },
+      "70:e^{-t\\Delta}": {
+        "reason": "exponential function with an argument written from listed symbols",
+        "row": 0
+      },
+      "70:e^{2\\piiY/14}": {
+        "reason": "exponential function with an argument written from listed symbols",
+        "row": 0
+      },
+      "70:e^{i\\thetaQ}": {
+        "reason": "exponential function with an argument written from listed symbols",
+        "row": 0
+      },
+      "70:e^{i\\theta}": {
+        "reason": "exponential function with an argument written from listed symbols",
+        "row": 0
+      },
+      "70:e^{tH}": {
+        "reason": "exponential function with an argument written from listed symbols",
+        "row": 0
+      },
+      "70:i": {
+        "reason": "the imaginary unit, standard notation everywhere",
+        "row": 0
+      },
+      "70:n": {
+        "reason": "exponent bound by the statement",
+        "row": 0
+      },
+      "70:o": {
+        "reason": "Landau symbol for smaller order, standard notation",
+        "row": 0
+      },
+      "70:p": {
+        "reason": "running index of a sequence",
+        "row": 0
+      },
+      "70:r'": {
+        "reason": "second site in the kernel, introduced where it is used",
+        "row": 0
+      },
+      "70:t'": {
+        "reason": "real variable bound by the statement",
+        "row": 0
+      },
+      "70:target-row-14@cor:entropy": {
+        "reason": "The linked passage introduces what this row lists, namely Hamiltonian, its gap, the norm of [H,Y]",
+        "row": 14
+      },
+      "70:target-row-16@def:Pprime": {
+        "reason": "The linked passage introduces what this row lists, namely projection onto the empty states, 1-P",
+        "row": 16
+      },
+      "70:target-row-17@def:aj": {
+        "reason": "The linked passage introduces what this row lists, namely branches of the levels and their angles",
+        "row": 17
+      },
+      "70:target-row-20@def:cn": {
+        "reason": "The linked passage introduces what this row lists, namely constants that do not depend on L and y_0",
+        "row": 20
+      },
+      "70:target-row-21@lem:local": {
+        "reason": "The linked passage introduces what this row lists, namely smooth function with compact support in (0,1), and its almost analytic extension",
+        "row": 21
+      },
+      "70:target-row-23@lem:edge": {
+        "reason": "The linked passage introduces what this row lists, namely switch function; the function with rho'=-h/int h; difference of two switch functions",
+        "row": 23
+      },
+      "70:target-row-24@def:psi": {
+        "reason": "The linked passage introduces what this row lists, namely smooth functions with compact support in (0,1)",
+        "row": 24
+      },
+      "70:target-row-25@eq:w": {
+        "reason": "The linked passage introduces what this row lists, namely psi^2sqrtlambda(1-lambda), and w/sqrt1-lambda",
+        "row": 25
+      },
+      "70:target-row-26@def:chi": {
+        "reason": "The linked passage introduces what this row lists, namely window and ramp, and the operators at scale L",
+        "row": 26
+      },
+      "70:target-row-30@def:eta": {
+        "reason": "The linked passage introduces what this row lists, namely psi(lambda(1-lambda))^1/4, and eta/sqrt1-lambda",
+        "row": 30
+      },
+      "70:target-row-32@eq:Mstar": {
+        "reason": "The linked passage introduces what this row lists, namely shift of the coordinate y, its slope in x, and the least norm",
+        "row": 32
+      },
+      "70:target-row-34@eq:perim": {
+        "reason": "The linked passage introduces what this row lists, namely the square [0,L)^2, and the restriction of P to it",
+        "row": 34
+      },
+      "70:target-row-36@def:Q": {
+        "reason": "The linked passage introduces what this row lists, namely number of particles in Omega, and reduced state of Omega",
+        "row": 36
+      },
+      "70:target-row-37@def:Q": {
+        "reason": "The linked passage introduces what this row lists, namely entropy and two R'enyi entropies",
+        "row": 37
+      },
+      "70:target-row-40@def:f0": {
+        "reason": "The linked passage introduces what this row lists, namely function that belongs to a quantity; parameter in an integral",
+        "row": 40
+      },
+      "70:target-row-42@eq:energy": {
+        "reason": "The linked passage introduces what this row lists, namely projections and Chern numbers of the two spins",
+        "row": 42
+      },
+      "70:target-row-43@eq:pump": {
+        "reason": "The linked passage introduces what this row lists, namely loop of projections, its duration, entropy of the half chain, bound on the speed",
+        "row": 43
+      },
+      "70:target-row-47@eq:pumpstates": {
+        "reason": "The linked passage introduces what this row lists, namely Hamiltonians of finite range that approximate the extremal model",
+        "row": 47
+      },
+      "70:target-row-48@def:ell": {
+        "reason": "The linked passage introduces what this row lists, namely magnetic length",
+        "row": 48
+      },
+      "70:target-row-50@eq:beb": {
+        "reason": "The linked passage introduces what this row lists, namely width, functions and angle in the model with small entropy",
+        "row": 50
+      },
+      "70:target-row-52@def:W": {
+        "reason": "The linked passage introduces what this row lists, namely strength of the disorder; e^2pi iY/14 on the torus",
+        "row": 52
+      },
+      "70:target-row-7@eq:M": {
+        "reason": "The linked passage introduces what this row lists, namely component of the quantum metric along the cut",
+        "row": 7
+      },
+      "70:target-row-9@def:levels": {
+        "reason": "The linked passage introduces what this row lists, namely point of the spectrum of T in (0,1)",
+        "row": 9
+      },
+      "70:y'": {
+        "reason": "This is the symbol of the named row, or a power or index of it",
+        "row": 11
+      },
+      "70:z^p": {
+        "reason": "power of the complex number z that is defined in the same sentence, with p = 1, 2, 3",
+        "row": 0
+      }
+    },
+    "source": "eeaf48c49430a0efe4964a26c114a3b19ac5e79a71131f546458d6fdda72d38d"
+  },
+  "source": "eeaf48c49430a0efe4964a26c114a3b19ac5e79a71131f546458d6fdda72d38d",
+  "version": "1.0"
+}

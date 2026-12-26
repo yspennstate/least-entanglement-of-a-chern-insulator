@@ -1,0 +1,1670 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,longtable,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The least entanglement of a Chern insulator},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\numberwithin{equation}{section}
+\emergencystretch=3em
+\raggedbottom
+
+\makeatletter
+\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}
+\makeatother
+\title[The least entanglement of a Chern insulator]{The least entanglement of a Chern insulator}
+\author[]{Yitzchak Shmalo}
+\thanks{Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}. Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 81V74; Secondary 81P42, 82D25, 47A55}
+\keywords{Chern insulator, entanglement entropy, entanglement spectrum, area law, bulk-edge correspondence, full counting statistics}
+
+\date{December 25, 2026}
+
+\pdflinkmargin=0pt\relax
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+Cut a Chern insulator along a line. The entropy per unit length of the cut cannot vanish, but Budich, Eisert and Bergholtz showed that it can be as small as one likes. We find the price. Let $P$ be the projection onto the occupied states of free fermions on a lattice, with or without disorder, let $C$ be the Chern number and let $M$ be the norm of the commutator of $P$ with the coordinate along the cut. Then the entropy per unit length is at least $(\ln4-1)|C|/(4M)$, and this constant is optimal. With a gap $\Delta$ and the largest speed $v$ along the cut it is at least $(\ln4-1)|C|\Delta/(4v)$. More is true: the density of the entanglement spectrum is at least $|C|/(4M)$ times the arcsine law. This gives sharp bounds for the R\'enyi entropies, the number fluctuations and the full counting statistics, which could be tested with cold atoms.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Take free fermions on a two-dimensional lattice, with a gap at the Fermi energy, and cut the plane along a line. The ground state is entangled across the cut. If all occupied states sit on single sites there is no entanglement at all, and an ordinary insulator can often be deformed to that point without closing the gap. A Chern insulator cannot. Its occupied states have a nonzero Chern number $C$, and the spectrum of the reduced state then has a branch that runs across the whole interval of occupations~\cite{Fid10,TZV10,HPB11,AHB11}. So some entropy per unit length of the cut must remain. How much?
+
+Budich, Eisert and Bergholtz~\cite{BEB14} asked this question and found that no positive number depending on $C$ alone will do. They wrote down models with $C=1$ whose entropy per unit length is as small as one likes. In those models the occupied states change very fast with the momentum along the cut, so they extend far along the cut. This paper gives the exact trade between the two.
+
+\subsection*{The setting}\phantomsection\label{def:setting}
+The one-particle space is $\ell^2(\mathbb Z^2)\otimes\mathbb C^N$. A site is $r=(x,y)$, and $X$, $Y$ are the operators of multiplication by $x$ and $y$. The state is given by the orthogonal projection $P$ onto the occupied states. We suppose that its matrix blocks decay,
+\begin{equation}\label{eq:decay}
+\|P(r,r')\|\le c_0\,e^{-\kappa|r-r'|} ,\qquad c_0,\kappa>0 ,
+\end{equation}
+and nothing else: no translation invariance, no symmetry. A Hamiltonian with hopping of short range and a gap at the Fermi energy gives such a $P$, with or without disorder. The Chern number is
+\begin{equation}\label{eq:C}
+C=2\pi i\,\operatorname{Tr}P\bigl[[P,1_{x\ge0}],[P,1_{y\ge0}]\bigr] .
+\end{equation}
+It is an integer, and $2\pi$ times the Hall conductance in units where $e=\hbar=1$ is $\pm C$~\cite{EGS05}. The length that sets the price is
+\begin{equation}\label{eq:M}
+M=\|[Y,P]\| ,
+\end{equation}
+the norm of the operator with the blocks $(y-y')P(r,r')$. It is finite by~\eqref{eq:decay}. If $P$ is invariant under translations along $y$, with fibres $P(k)$, then $M=\max_k\|\partial_kP(k)\|$. For one occupied band $M^2$ is the maximum of the component $g_{yy}$ of the quantum metric~\cite{Roy14}.
+
+Let $E$ be the projection onto the half plane $x\ge0$ and\phantomsection\label{def:T}
+\[
+T=EPE\quad\text{on }\ell^2(\{x\ge0\})\otimes\mathbb C^N ,\qquad 0\le T\le1 .
+\]
+The reduced state of the half plane is fixed by $T$~\cite{Pes03}: each point $\lambda$ of its spectrum is the occupation of a mode, and the mode has the entropy
+\begin{equation}\label{eq:s}
+s(\lambda)=-\lambda\ln\lambda-(1-\lambda)\ln(1-\lambda) .
+\end{equation}
+We call the spectrum of $T$ in $(0,1)$ the \emph{levels}. The entropy per unit length of the cut is the limit of $L^{-1}\operatorname{Tr}(1_{0\le y<L}\,s(T))$.\phantomsection\label{def:levels}
+
+\subsection*{Results}
+\begin{thm}\label{thm:main}
+Let $P$ satisfy~\eqref{eq:decay} and let $C\ne0$. Then $M>0$, and for every continuous $f\colon(0,1)\to[0,\infty)$, extended by $f(0)=f(1)=0$,
+\begin{equation}\label{eq:main}
+\liminf_{L\to\infty}\ \inf_{y_0\in\mathbb Z}\ \frac1L\operatorname{Tr}\bigl(1_{y_0\le y<y_0+L}\,f(T)\bigr)\ \ge\ \frac{|C|}{2\pi M}\int_0^{\pi/2}f(\sin^2a)\,da .
+\end{equation}
+\end{thm}
+
+In other words, the density of levels per unit length is at least
+\begin{equation}\label{eq:arcsine}
+\frac{|C|}{4\pi M}\,\frac{d\lambda}{\sqrt{\lambda(1-\lambda)}} ,
+\end{equation}
+which is $|C|/(4M)$ times the arcsine law. For the entropy one takes $f=s$ and uses $\int_0^{\pi/2}s(\sin^2a)\,da=\frac\pi2(\ln4-1)$. Figure~\ref{fig:integrands} draws the two functions of the angle that are integrated in this paper, the entropy $s(\sin^2a)$ and the variance $\sin^2a\cos^2a$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,4.50);
+\begin{scope}\clip (0,0) rectangle (9.00,4.50);
+\draw[thick] (0.000,0.000) -- (0.045,0.004) -- (0.090,0.015) -- (0.135,0.030) -- (0.180,0.050) -- (0.225,0.074) -- (0.270,0.101) -- (0.315,0.132) -- (0.360,0.166) -- (0.405,0.202) -- (0.450,0.241) -- (0.495,0.282) -- (0.540,0.326) -- (0.585,0.371) -- (0.630,0.419) -- (0.675,0.468) -- (0.720,0.520) -- (0.765,0.572) -- (0.810,0.627) -- (0.855,0.682) -- (0.900,0.739) -- (0.945,0.797) -- (0.990,0.856) -- (1.035,0.917) -- (1.080,0.978) -- (1.125,1.040) -- (1.170,1.102) -- (1.215,1.166) -- (1.260,1.230) -- (1.305,1.295) -- (1.350,1.360) -- (1.395,1.426) -- (1.440,1.492) -- (1.485,1.558) -- (1.530,1.624) -- (1.575,1.691) -- (1.620,1.758) -- (1.665,1.825) -- (1.710,1.892) -- (1.755,1.959) -- (1.800,2.025) -- (1.845,2.092) -- (1.890,2.158) -- (1.935,2.225) -- (1.980,2.291) -- (2.025,2.356) -- (2.070,2.421) -- (2.115,2.486) -- (2.160,2.550) -- (2.205,2.614) -- (2.250,2.677) -- (2.295,2.740) -- (2.340,2.802) -- (2.385,2.863) -- (2.430,2.924) -- (2.475,2.984) -- (2.520,3.043) -- (2.565,3.101) -- (2.610,3.159) -- (2.655,3.215) -- (2.700,3.271) -- (2.745,3.325) -- (2.790,3.379) -- (2.835,3.431) -- (2.880,3.483) -- (2.925,3.533) -- (2.970,3.583) -- (3.015,3.631) -- (3.060,3.678) -- (3.105,3.724) -- (3.150,3.769) -- (3.195,3.812) -- (3.240,3.854) -- (3.285,3.895) -- (3.330,3.935) -- (3.375,3.973) -- (3.420,4.010) -- (3.465,4.046) -- (3.510,4.080) -- (3.555,4.113) -- (3.600,4.144) -- (3.645,4.174) -- (3.690,4.202) -- (3.735,4.229) -- (3.780,4.255) -- (3.825,4.279) -- (3.870,4.302) -- (3.915,4.323) -- (3.960,4.342) -- (4.005,4.360) -- (4.050,4.377) -- (4.095,4.392) -- (4.140,4.405) -- (4.185,4.417) -- (4.230,4.427) -- (4.275,4.436) -- (4.320,4.443) -- (4.365,4.449) -- (4.410,4.453) -- (4.455,4.455) -- (4.500,4.456) -- (4.545,4.455) -- (4.590,4.453) -- (4.635,4.449) -- (4.680,4.443) -- (4.725,4.436) -- (4.770,4.427) -- (4.815,4.417) -- (4.860,4.405) -- (4.905,4.392) -- (4.950,4.377) -- (4.995,4.360) -- (5.040,4.342) -- (5.085,4.323) -- (5.130,4.302) -- (5.175,4.279) -- (5.220,4.255) -- (5.265,4.229) -- (5.310,4.202) -- (5.355,4.174) -- (5.400,4.144) -- (5.445,4.113) -- (5.490,4.080) -- (5.535,4.046) -- (5.580,4.010) -- (5.625,3.973) -- (5.670,3.935) -- (5.715,3.895) -- (5.760,3.854) -- (5.805,3.812) -- (5.850,3.769) -- (5.895,3.724) -- (5.940,3.678) -- (5.985,3.631) -- (6.030,3.583) -- (6.075,3.533) -- (6.120,3.483) -- (6.165,3.431) -- (6.210,3.379) -- (6.255,3.325) -- (6.300,3.271) -- (6.345,3.215) -- (6.390,3.159) -- (6.435,3.101) -- (6.480,3.043) -- (6.525,2.984) -- (6.570,2.924) -- (6.615,2.863) -- (6.660,2.802) -- (6.705,2.740) -- (6.750,2.677) -- (6.795,2.614) -- (6.840,2.550) -- (6.885,2.486) -- (6.930,2.421) -- (6.975,2.356) -- (7.020,2.291) -- (7.065,2.225) -- (7.110,2.158) -- (7.155,2.092) -- (7.200,2.025) -- (7.245,1.959) -- (7.290,1.892) -- (7.335,1.825) -- (7.380,1.758) -- (7.425,1.691) -- (7.470,1.624) -- (7.515,1.558) -- (7.560,1.492) -- (7.605,1.426) -- (7.650,1.360) -- (7.695,1.295) -- (7.740,1.230) -- (7.785,1.166) -- (7.830,1.102) -- (7.875,1.040) -- (7.920,0.978) -- (7.965,0.917) -- (8.010,0.856) -- (8.055,0.797) -- (8.100,0.739) -- (8.145,0.682) -- (8.190,0.627) -- (8.235,0.572) -- (8.280,0.520) -- (8.325,0.468) -- (8.370,0.419) -- (8.415,0.371) -- (8.460,0.326) -- (8.505,0.282) -- (8.550,0.241) -- (8.595,0.202) -- (8.640,0.166) -- (8.685,0.132) -- (8.730,0.101) -- (8.775,0.074) -- (8.820,0.050) -- (8.865,0.030) -- (8.910,0.015) -- (8.955,0.004) -- (9.000,0.000);
+\end{scope}
+\begin{scope}\clip (0,0) rectangle (9.00,4.50);
+\draw[thick,dashed] (0.000,0.000) -- (0.045,0.000) -- (0.090,0.002) -- (0.135,0.004) -- (0.180,0.006) -- (0.225,0.010) -- (0.270,0.014) -- (0.315,0.019) -- (0.360,0.025) -- (0.405,0.032) -- (0.450,0.039) -- (0.495,0.048) -- (0.540,0.056) -- (0.585,0.066) -- (0.630,0.076) -- (0.675,0.088) -- (0.720,0.099) -- (0.765,0.112) -- (0.810,0.125) -- (0.855,0.139) -- (0.900,0.153) -- (0.945,0.169) -- (0.990,0.184) -- (1.035,0.201) -- (1.080,0.218) -- (1.125,0.235) -- (1.170,0.253) -- (1.215,0.272) -- (1.260,0.291) -- (1.305,0.311) -- (1.350,0.331) -- (1.395,0.352) -- (1.440,0.373) -- (1.485,0.395) -- (1.530,0.416) -- (1.575,0.439) -- (1.620,0.461) -- (1.665,0.484) -- (1.710,0.508) -- (1.755,0.531) -- (1.800,0.555) -- (1.845,0.579) -- (1.890,0.604) -- (1.935,0.628) -- (1.980,0.653) -- (2.025,0.678) -- (2.070,0.703) -- (2.115,0.728) -- (2.160,0.753) -- (2.205,0.778) -- (2.250,0.804) -- (2.295,0.829) -- (2.340,0.854) -- (2.385,0.879) -- (2.430,0.904) -- (2.475,0.929) -- (2.520,0.954) -- (2.565,0.979) -- (2.610,1.003) -- (2.655,1.028) -- (2.700,1.052) -- (2.745,1.076) -- (2.790,1.099) -- (2.835,1.123) -- (2.880,1.146) -- (2.925,1.168) -- (2.970,1.191) -- (3.015,1.213) -- (3.060,1.234) -- (3.105,1.255) -- (3.150,1.276) -- (3.195,1.296) -- (3.240,1.316) -- (3.285,1.335) -- (3.330,1.354) -- (3.375,1.372) -- (3.420,1.389) -- (3.465,1.406) -- (3.510,1.423) -- (3.555,1.439) -- (3.600,1.454) -- (3.645,1.468) -- (3.690,1.482) -- (3.735,1.495) -- (3.780,1.508) -- (3.825,1.520) -- (3.870,1.531) -- (3.915,1.541) -- (3.960,1.551) -- (4.005,1.560) -- (4.050,1.568) -- (4.095,1.575) -- (4.140,1.582) -- (4.185,1.588) -- (4.230,1.593) -- (4.275,1.597) -- (4.320,1.601) -- (4.365,1.604) -- (4.410,1.606) -- (4.455,1.607) -- (4.500,1.607) -- (4.545,1.607) -- (4.590,1.606) -- (4.635,1.604) -- (4.680,1.601) -- (4.725,1.597) -- (4.770,1.593) -- (4.815,1.588) -- (4.860,1.582) -- (4.905,1.575) -- (4.950,1.568) -- (4.995,1.560) -- (5.040,1.551) -- (5.085,1.541) -- (5.130,1.531) -- (5.175,1.520) -- (5.220,1.508) -- (5.265,1.495) -- (5.310,1.482) -- (5.355,1.468) -- (5.400,1.454) -- (5.445,1.439) -- (5.490,1.423) -- (5.535,1.406) -- (5.580,1.389) -- (5.625,1.372) -- (5.670,1.354) -- (5.715,1.335) -- (5.760,1.316) -- (5.805,1.296) -- (5.850,1.276) -- (5.895,1.255) -- (5.940,1.234) -- (5.985,1.213) -- (6.030,1.191) -- (6.075,1.168) -- (6.120,1.146) -- (6.165,1.123) -- (6.210,1.099) -- (6.255,1.076) -- (6.300,1.052) -- (6.345,1.028) -- (6.390,1.003) -- (6.435,0.979) -- (6.480,0.954) -- (6.525,0.929) -- (6.570,0.904) -- (6.615,0.879) -- (6.660,0.854) -- (6.705,0.829) -- (6.750,0.804) -- (6.795,0.778) -- (6.840,0.753) -- (6.885,0.728) -- (6.930,0.703) -- (6.975,0.678) -- (7.020,0.653) -- (7.065,0.628) -- (7.110,0.604) -- (7.155,0.579) -- (7.200,0.555) -- (7.245,0.531) -- (7.290,0.508) -- (7.335,0.484) -- (7.380,0.461) -- (7.425,0.439) -- (7.470,0.416) -- (7.515,0.395) -- (7.560,0.373) -- (7.605,0.352) -- (7.650,0.331) -- (7.695,0.311) -- (7.740,0.291) -- (7.785,0.272) -- (7.830,0.253) -- (7.875,0.235) -- (7.920,0.218) -- (7.965,0.201) -- (8.010,0.184) -- (8.055,0.169) -- (8.100,0.153) -- (8.145,0.139) -- (8.190,0.125) -- (8.235,0.112) -- (8.280,0.099) -- (8.325,0.088) -- (8.370,0.076) -- (8.415,0.066) -- (8.460,0.056) -- (8.505,0.048) -- (8.550,0.039) -- (8.595,0.032) -- (8.640,0.025) -- (8.685,0.019) -- (8.730,0.014) -- (8.775,0.010) -- (8.820,0.006) -- (8.865,0.004) -- (8.910,0.002) -- (8.955,0.000) -- (9.000,0.000);
+\end{scope}
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$0$};
+\draw (4.500,0.000) -- +(0,0.1); \node[below] at (4.500,0.000) {$\pi/4$};
+\draw (9.000,0.000) -- +(0,0.1); \node[below] at (9.000,0.000) {$\pi/2$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,1.286) -- +(0.1,0); \node[left] at (0.000,1.286) {$0.2$};
+\draw (0.000,2.571) -- +(0.1,0); \node[left] at (0.000,2.571) {$0.4$};
+\draw (0.000,3.857) -- +(0.1,0); \node[left] at (0.000,3.857) {$0.6$};
+\node[below] at (4.50,-0.5) {angle $a$};
+\node[rotate=90] at (-0.90,2.25) {integrand};
+\end{tikzpicture}
+\caption{The entropy $s(\sin^2a)$ (solid) and the variance $\sin^2a\cos^2a$ (dashed) as functions of the angle $a$. Their integrals over $(0,\pi/2)$ are $\frac\pi2(\ln4-1)=0.607$ and $\pi/16=0.196$.}\label{fig:integrands}
+\end{figure}
+
+\begin{cor}\label{cor:entropy}
+The entropy per unit length of the cut is at least
+\begin{equation}\label{eq:S}
+\frac{\ln4-1}{4}\,\frac{|C|}{M}=0.0966\,\frac{|C|}{M} .
+\end{equation}
+If $P$ is the spectral projection of a Hamiltonian $H$ below a gap of width $\Delta$, and $v=\|[H,Y]\|$ is the largest speed along the cut, then $M\le v/\Delta$, and the entropy per unit length is at least $0.0966\,|C|\,\Delta/v$.
+\end{cor}
+
+\begin{thm}\label{thm:sharp}
+The constant in~\eqref{eq:main} is the best possible. For every $\delta>0$ there is a translation invariant $P$ with $N=2$, decay~\eqref{eq:decay} and $C=1$ whose entropy per unit length is at most $(1+\delta)(\ln4-1)/(4M)$. For $H=1-2P$ the bound with $\Delta/v$ is attained up to the same factor.
+\end{thm}
+
+So the entropy of a Chern insulator can be small only if $M$ is large, and the product of the two is at least $0.0966\,|C|$. The models of~\cite{BEB14} keep this product constant, at $3.97$ times the bound (Section~\ref{sec:num}).
+
+The idea is short. A level $\lambda=\sin^2a$ is an angle $a$ between $0$ and $\pi/2$ (Figure~\ref{fig:angle}). When the momentum $k$ along the cut changes, the angle moves with speed at most $M$. The Chern number is the net number of levels that cross from one end to the other. Each crossing takes the time $\pi/(2M)$ at least, and the time spent at every angle can only be longer than for motion at full speed. Without translation invariance there is no $k$. There the same estimate is carried by a trace formula of Elgart, Graf and Schenker~\cite{EGS05} for the current along an edge.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\fill[black!10] (0,0) rectangle (2.2,3.4);
+\draw (-2.2,0) rectangle (2.2,3.4);
+\draw[very thick] (0,0) -- (0,3.4);
+\draw[->] (0.25,1.2) -- (0.25,2.2) node[midway,right] {$y$};
+\draw[->] (0.6,0.45) -- (1.6,0.45) node[midway,above] {$x$};
+\node at (1.2,2.85) {$E$};
+\node at (-1.1,2.85) {$1-E$};
+\node[below] at (0,0) {cut};
+\begin{scope}[shift={(4.6,0)}]
+\draw[->] (0,0) -- (3.7,0) node[below] {$\sqrt{1-\lambda}$};
+\draw[->] (0,0) -- (0,3.6) node[left] {$\sqrt\lambda$};
+\draw[thick] (3.1,0) arc (0:90:3.1);
+\draw[fill=white] (3.0:3.1) circle (0.075);
+\draw[fill=white] (7.0:3.1) circle (0.075);
+\draw[fill=white] (84.0:3.1) circle (0.075);
+\draw[fill=white] (87.5:3.1) circle (0.075);
+\draw[fill=black] (38:3.1) circle (0.09);
+\draw (0,0) -- (38:3.1);
+\draw (0.9,0) arc (0:38:0.9); \node at (19:1.15) {$a$};
+\draw[->,thick] (43:3.35) arc (43:62:3.35);
+\node[right] at (53:3.45) {speed at most $M$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the plane is cut along the line $x=0$, and $y$ runs along the cut. Right: a level $\lambda=\sin^2a$ drawn as the angle $a$. It moves with speed at most $M$ when the momentum along the cut changes, and $|C|$ levels must cross the quarter circle.}\label{fig:angle}
+\end{figure}
+
+\subsection*{What was known}
+Fidkowski~\cite{Fid10} and Turner, Zhang and Vishwanath~\cite{TZV10} showed that the levels of a Chern insulator are gapless and flow like the energies of an edge. Hughes, Prodan and Bernevig~\cite{HPB11} and Alexandradinata, Hughes and Bernevig~\cite{AHB11} studied this flow in detail, and Prodan, Hughes and Bernevig~\cite{PHB10} followed it numerically under strong disorder. In~\cite{ACES} the levels were shown to fill $(0,1)$ with an absolutely continuous part, also in a mobility gap. These results say that there are levels at every $\lambda$. They do not say how many. Budich, Eisert and Bergholtz~\cite{BEB14} proved that the entropy can be arbitrarily small. In one dimension Ryu and Hatsugai~\cite{RH06} related the entropy to the Berry phase, and for chains with chiral symmetry Monkman and Sirker~\cite{MS23} bounded the entropy and the number fluctuations from below by the winding number.
+
+The entropy has also been related to the quantum metric. Paul~\cite{Paul24} computed the part of the area law that comes from the geometry of the bands, and proposed to measure it through number fluctuations. Kruchkov and Ryu~\cite{KR24} wrote the entropy of a gapped lattice model as a constant plus a term in the trace of the quantum metric, which the Chern number bounds from below, and concluded that the Chern number bounds the entropy. Their derivation is approximate and does not fix the constant. By~\cite{BEB14} the entropy per unit length can be arbitrarily small at fixed Chern number, so a bound on it has to involve a second quantity, here $M$. The charge fluctuations of a region with corners were computed from the metric by Tam, Herzog-Arbeitman and Yu~\cite{THY24} and by Wu, Cai, Cheng and Kumar~\cite{WCCK25}. Onishi and Fu~\cite{OF24} proved that the Chern number bounds the structure factor at small momentum from below. For the lowest Landau level the entropy was computed by Rodr\'iguez and Sierra~\cite{RS09}, and Charles and Estienne~\cite{CE20} proved the area law with its constant. We know of no earlier lower bound for the entropy in terms of $C$ and $M$, and of no optimal constant of this kind.
+
+\subsection*{Map of the paper}
+Section~\ref{sec:angles} proves the theorem for models with translation invariance along the cut, where the picture of moving angles is exact. Section~\ref{sec:proof} proves it in general. Section~\ref{sec:cons} treats the bound with a gap and regions with corners, gives closed forms for the R\'enyi entropies, the number variance and the counting statistics, and adds variants for spin, superconductors and pumps. Section~\ref{sec:sharp} proves that the constant is optimal. Section~\ref{sec:num} compares the bound with five families of models. Section~\ref{sec:exp} says what could be measured with cold atoms, and Section~\ref{sec:open} lists open problems. A table of notation is at the end.
+
+\section{Levels as moving angles}\label{sec:angles}
+
+Suppose that $P$ commutes with the translations along $y$. After a Fourier transform in $y$ it becomes a family $P(k)$, $k\in[0,2\pi)$, of projections on $\ell^2(\mathbb Z)\otimes\mathbb C^N$, analytic and periodic in $k$, and $T$ becomes $T(k)=EP(k)E$. Write $P'=1-P$.\phantomsection\label{def:Pprime} From $P^2=P$,
+\begin{equation}\label{eq:TT}
+T(k)-T(k)^2=EP(k)(1-E)P(k)E .
+\end{equation}
+By~\eqref{eq:decay} the operator $(1-E)P(k)E$ is Hilbert--Schmidt, so $T(k)-T(k)^2$ is of trace class. The spectrum of $T(k)$ in $(0,1)$ therefore consists of eigenvalues of finite multiplicity that accumulate at most at $0$ and $1$. They can be followed along branches $\lambda_j(k)$ that are analytic in $k$~\cite{Kato}. Put $\lambda_j=\sin^2a_j$ with $a_j\in(0,\pi/2)$.\phantomsection\label{def:aj}
+
+\begin{lem}\label{lem:speed}
+$|a_j'(k)|\le\|\partial_kP(k)\|\le M$.
+\end{lem}
+\begin{proof}
+Let $u$ be a unit eigenvector of $T(k)$ for $\lambda=\lambda_j(k)$, so $Eu=u$. Then $\lambda'=\langle u,\partial_kP\,u\rangle$. The derivative of a projection is off-diagonal, $\partial_kP=P\,\partial_kP\,P'+P'\,\partial_kP\,P$, and hence
+\[
+|\lambda'|=2\bigl|\operatorname{Re}\langle Pu,\partial_kP\,P'u\rangle\bigr|\le2\|\partial_kP\|\,\|Pu\|\,\|P'u\| .
+\]
+Here $\|Pu\|^2=\langle u,Tu\rangle=\lambda$ and $\|P'u\|^2=1-\lambda$. Since $\lambda'=2\sin a\cos a\;a'=2\sqrt{\lambda(1-\lambda)}\,a'$, the first bound follows. The commutator $[Y,P]$ acts on the fibre at $k$ as $\pm i\,\partial_kP(k)$, which gives the second.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} with translation invariance]
+The net number of branches that cross a given value in $(0,1)$ upwards, while $k$ runs once around, is $\pm C$. This is the equality of bulk and edge index for the Hamiltonian $P$, whose gap is $(0,1)$, with the edge operator $T$~\cite{EG02,KRS02,EGS05}. So the number $\nu(a)$ of points $k$ at which some $a_j(k)=a$ is at least $|C|$ for almost every $a\in(0,\pi/2)$. For $g\ge0$ on $(0,\pi/2)$, Lemma~\ref{lem:speed} and a change of variables on each branch give
+\begin{equation}\label{eq:coarea}
+\int_0^{2\pi}\sum_jg(a_j(k))\,dk\ \ge\ \frac1M\int_0^{2\pi}\sum_jg(a_j(k))\,|a_j'(k)|\,dk=\frac1M\int_0^{\pi/2}g(a)\,\nu(a)\,da\ \ge\ \frac{|C|}M\int_0^{\pi/2}g(a)\,da .
+\end{equation}
+The trace per unit length of $f(T)$ is $\frac1{2\pi}\int_0^{2\pi}\operatorname{Tr}f(T(k))\,dk$. With $g(a)=f(\sin^2a)$ this is~\eqref{eq:main}.
+\end{proof}
+
+Figure~\ref{fig:flow} shows the angles for the model of Qi, Wu and Zhang~\cite{QWZ06}. One branch crosses, and its slope never exceeds $M$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (10.00,5.60);
+\draw[fill=white] (0.167,0.445) circle (0.075);
+\draw[fill=white] (0.167,5.094) circle (0.075);
+\draw[fill=white] (0.333,0.416) circle (0.075);
+\draw[fill=white] (0.333,5.062) circle (0.075);
+\draw[fill=white] (0.500,0.388) circle (0.075);
+\draw[fill=white] (0.500,5.029) circle (0.075);
+\draw[fill=white] (0.667,0.360) circle (0.075);
+\draw[fill=white] (0.667,4.995) circle (0.075);
+\draw[fill=white] (0.833,4.960) circle (0.075);
+\draw[fill=white] (1.000,4.923) circle (0.075);
+\draw[fill=white] (1.167,4.885) circle (0.075);
+\draw[fill=white] (1.333,4.846) circle (0.075);
+\draw[fill=white] (1.500,4.804) circle (0.075);
+\draw[fill=white] (1.667,4.762) circle (0.075);
+\draw[fill=white] (1.833,4.717) circle (0.075);
+\draw[fill=white] (2.000,4.670) circle (0.075);
+\draw[fill=white] (2.167,4.620) circle (0.075);
+\draw[fill=white] (2.333,4.567) circle (0.075);
+\draw[fill=white] (2.500,4.512) circle (0.075);
+\draw[fill=white] (2.667,4.453) circle (0.075);
+\draw[fill=white] (2.833,4.389) circle (0.075);
+\draw[fill=white] (3.000,4.321) circle (0.075);
+\draw[fill=white] (3.167,4.248) circle (0.075);
+\draw[fill=white] (3.333,4.168) circle (0.075);
+\draw[fill=white] (3.500,4.081) circle (0.075);
+\draw[fill=white] (3.667,3.985) circle (0.075);
+\draw[fill=white] (3.833,3.880) circle (0.075);
+\draw[fill=white] (4.000,3.763) circle (0.075);
+\draw[fill=white] (4.167,3.634) circle (0.075);
+\draw[fill=white] (4.333,3.492) circle (0.075);
+\draw[fill=white] (4.500,3.335) circle (0.075);
+\draw[fill=white] (4.667,3.166) circle (0.075);
+\draw[fill=white] (4.833,2.986) circle (0.075);
+\draw[fill=white] (5.000,2.800) circle (0.075);
+\draw[fill=white] (5.167,2.614) circle (0.075);
+\draw[fill=white] (5.333,2.434) circle (0.075);
+\draw[fill=white] (5.500,2.265) circle (0.075);
+\draw[fill=white] (5.667,2.108) circle (0.075);
+\draw[fill=white] (5.833,1.966) circle (0.075);
+\draw[fill=white] (6.000,1.837) circle (0.075);
+\draw[fill=white] (6.167,1.720) circle (0.075);
+\draw[fill=white] (6.333,1.615) circle (0.075);
+\draw[fill=white] (6.500,1.519) circle (0.075);
+\draw[fill=white] (6.667,1.432) circle (0.075);
+\draw[fill=white] (6.833,1.352) circle (0.075);
+\draw[fill=white] (7.000,1.279) circle (0.075);
+\draw[fill=white] (7.167,1.211) circle (0.075);
+\draw[fill=white] (7.333,1.147) circle (0.075);
+\draw[fill=white] (7.500,1.088) circle (0.075);
+\draw[fill=white] (7.667,1.033) circle (0.075);
+\draw[fill=white] (7.833,0.980) circle (0.075);
+\draw[fill=white] (8.000,0.930) circle (0.075);
+\draw[fill=white] (8.167,0.883) circle (0.075);
+\draw[fill=white] (8.333,0.838) circle (0.075);
+\draw[fill=white] (8.500,0.796) circle (0.075);
+\draw[fill=white] (8.667,0.754) circle (0.075);
+\draw[fill=white] (8.833,0.715) circle (0.075);
+\draw[fill=white] (9.000,0.677) circle (0.075);
+\draw[fill=white] (9.167,0.640) circle (0.075);
+\draw[fill=white] (9.333,0.605) circle (0.075);
+\draw[fill=white] (9.333,5.240) circle (0.075);
+\draw[fill=white] (9.500,0.571) circle (0.075);
+\draw[fill=white] (9.500,5.212) circle (0.075);
+\draw[fill=white] (9.667,0.538) circle (0.075);
+\draw[fill=white] (9.667,5.184) circle (0.075);
+\draw[fill=white] (9.833,0.506) circle (0.075);
+\draw[fill=white] (9.833,5.155) circle (0.075);
+\begin{scope}\clip (0,0) rectangle (10.00,5.60);
+\draw[thick] (0.000,8.400) -- (10.000,-2.800);
+\end{scope}
+\draw[fill=white] (0.167,5.211) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (0.333,5.192) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (0.500,5.172) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (0.667,5.151) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (0.833,5.128) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.000,5.104) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.167,5.078) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.333,5.050) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.500,5.021) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.667,4.989) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.833,4.954) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.000,4.917) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.167,4.876) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.333,4.831) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.500,4.782) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.667,4.727) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.833,4.667) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.000,4.601) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.167,4.526) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.333,4.442) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.500,4.348) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.667,4.241) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.833,4.120) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.000,3.983) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.167,3.829) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.333,3.655) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.500,3.463) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.667,3.254) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.833,3.031) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.000,2.800) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.167,2.569) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.333,2.346) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.500,2.137) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.667,1.945) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.833,1.771) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.000,1.617) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.167,1.480) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.333,1.359) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.500,1.252) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.667,1.158) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.833,1.074) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.000,0.999) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.167,0.933) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.333,0.873) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.500,0.818) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.667,0.769) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.833,0.724) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (8.000,0.683) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (8.167,0.646) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (8.333,0.611) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (8.500,0.579) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (8.667,0.550) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (8.833,0.522) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (9.000,0.496) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (9.167,0.472) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (9.333,0.449) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (9.500,0.428) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (9.667,0.408) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (9.833,0.389) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\begin{scope}\clip (0,0) rectangle (10.00,5.60);
+\draw[thick,dashed] (0.000,14.000) -- (10.000,-8.400);
+\end{scope}
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$-\pi$};
+\draw (5.000,0.000) -- +(0,0.1); \node[below] at (5.000,0.000) {$0$};
+\draw (10.000,0.000) -- +(0,0.1); \node[below] at (10.000,0.000) {$\pi$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,2.800) -- +(0.1,0); \node[left] at (0.000,2.800) {$\pi/4$};
+\draw (0.000,5.600) -- +(0.1,0); \node[left] at (0.000,5.600) {$\pi/2$};
+\node[below] at (5.00,-0.5) {momentum $k$ along the cut};
+\node[rotate=90] at (-1.05,2.80) {angle $a_j(k)$};
+\end{tikzpicture}
+\caption{The angles $a_j(k)$ of the levels at one cut for the model~\eqref{eq:qwz}. Circles: mass $-1$, where $M=1/2$. Triangles: mass $-1.5$, where $M=1$. The solid and the dashed line have the slopes $1/2$ and $1$, the largest speeds that Lemma~\ref{lem:speed} allows.}\label{fig:flow}
+\end{figure}
+
+\subsection*{Changes of basis along the cut}
+Let $\Gamma(k)$ be unitary operators that commute with $E$ and are differentiable in $k$.\phantomsection\label{def:Gamma} The operators $\Gamma(k)T(k)\Gamma(k)^*$ have the same eigenvalues as $T(k)$, and they belong to the projections $\Gamma(k)P(k)\Gamma(k)^*$. So in Lemma~\ref{lem:speed}, and in Theorem~\ref{thm:main} with translation invariance, $M$ may be replaced by
+\begin{equation}\label{eq:gauge}
+\inf_B\ \max_k\ \bigl\|\partial_kP(k)+i[B(k),P(k)]\bigr\| ,
+\end{equation}
+where $B(k)$ runs over the bounded self-adjoint families that commute with $E$. In particular the bound does not depend on where the orbitals of a unit cell are placed. The general form of this freedom is Proposition~\ref{prop:shift}.
+
+\section{Proof with disorder}\label{sec:proof}
+
+Now $P$ is any projection with~\eqref{eq:decay}. Constants $c$, $c_n$ depend on $N$, $c_0$, $\kappa$ and on the fixed functions below. They never depend on $L$ or $y_0$.\phantomsection\label{def:cn}
+
+\begin{lem}\label{lem:local}
+Let $h\in C_c^\infty(0,1)$. For every $n$ there is $c_n$ such that, for $r=(x,y)$ and $r'$ in the half plane,
+\begin{equation}\label{eq:local}
+\|h(T)(r,r')\|\le c_n(1+|r-r'|)^{-n}(1+x)^{-n} .
+\end{equation}
+\end{lem}
+\begin{proof}
+For $|z|\le2$, $\operatorname{Im}z\ne0$, the estimate of Combes and Thomas~\cite{CT73} gives
+\begin{equation}\label{eq:CT}
+\|(T-z)^{-1}(r,r')\|\le\frac{2}{|\operatorname{Im}z|}\,e^{-c|\operatorname{Im}z||r-r'|} ,
+\end{equation}
+and the same holds for $P$ on the plane. Moreover
+\begin{equation}\label{eq:resolvent}
+(T-z)^{-1}-E(P-z)^{-1}E=(T-z)^{-1}\,EP(1-E)\,(P-z)^{-1}E .
+\end{equation}
+Every term on the right passes from $r$ to a site with $x<0$, so its kernel is at most $c|\operatorname{Im}z|^{-c}\exp(-c'|\operatorname{Im}z|(x+|r-r'|))$ with a constant $c'>0$. Take an almost analytic extension $\tilde h$ of $h$ with $|\bar\partial\tilde h(z)|\le c_n|\operatorname{Im}z|^n$ for every $n$. The formula of Helffer and Sj\"ostrand~\cite{HS89} expresses $h(T)$ as an integral of $\bar\partial\tilde h(z)(T-z)^{-1}$. The same integral with $P$ in place of $T$ gives $h(P)$, which is $0$ because $h(0)=h(1)=0$. Subtracting the two and using~\eqref{eq:resolvent} gives~\eqref{eq:local}.
+\end{proof}
+
+The trace norm of an operator is at most $N$ times the sum of the norms of its blocks. We use this below without further mention.
+
+\begin{lem}\label{lem:edge}
+Let $\Lambda$ be a bounded real function of $y$ that is $0$ for $y$ near $-\infty$ and $1$ for $y$ near $+\infty$, and let $h\in C_c^\infty(0,1)$ be real. Then $h(T)[T,\Lambda]$ is of trace class and
+\begin{equation}\label{eq:edge}
+\bigl|\operatorname{Tr}h(T)[T,\Lambda]\bigr|=\frac{|C|}{2\pi}\Bigl|\int_0^1h(\lambda)\,d\lambda\Bigr| .
+\end{equation}
+\end{lem}
+\begin{proof}
+The kernel of $[T,\Lambda]$ is $T(r,r')(\Lambda(y')-\Lambda(y))$, which is summable in $y$, $y'$ for given $x$, $x'$. With Lemma~\ref{lem:local} the product is of trace class.
+
+Let first $\Lambda=1_{y\ge0}$. Regard $P$ as a Hamiltonian on the plane. It has decaying hopping, and the interval $(0,1)$ is a gap of its spectrum. The operator $T$ is the same Hamiltonian on the half plane with Dirichlet condition. For $\int h\ne0$ the function $\rho(\lambda)=1-\int_0^\lambda h/\int_0^1h$ equals $1$ below the support of $h$ and $0$ above it, and $\rho'=-h/\int h$. The edge conductance $-i\operatorname{Tr}\rho'(T)[T,\Lambda]$ is equal to the bulk conductance of the states of $P$ below the gap~\cite[Theorem~1, Remark~1(iii)]{EGS05}. The proof there is written for one orbital on each site and holds without change for $N$ of them. Those states span the range of $1-P$, whose Chern number is $-C$. This is~\eqref{eq:edge} up to the sign of the orientation, which the absolute value removes. The case $\int h=0$ follows by linearity.
+
+For general $\Lambda$ let $F=\Lambda-1_{y\ge0}$. It is bounded and vanishes outside a bounded set of $y$, so $h(T)F$ and $Th(T)F$ are of trace class. By cyclicity $\operatorname{Tr}h(T)[T,F]=\operatorname{Tr}h(T)TF-\operatorname{Tr}Th(T)F=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $M=0$ then $P$ commutes with $Y$ and with $1_{y\ge0}$, and $C=0$ by~\eqref{eq:C}. So $M>0$.
+
+\emph{Step 1: the trace in terms of off-diagonal blocks.} Let $\psi\in C_c^\infty(0,1)$ be real with $\int_0^1\psi^2=1$, and put\phantomsection\label{def:psi}
+\begin{equation}\label{eq:w}
+w(\lambda)=\psi(\lambda)^2\sqrt{\lambda(1-\lambda)} .
+\end{equation}
+Let $\chi\in C_c^\infty(\mathbb R)$ be real with $\int\chi^2=1$, let $\varphi(t)=\int_{-\infty}^t\chi^2$, and let $\Lambda_L$ and $\chi_L$ be the operators of multiplication by $\varphi((y-y_0)/L)$ and $\chi((y-y_0)/L)$ (Figure~\ref{fig:ramp}).\phantomsection\label{def:chi} The operator
+\begin{equation}\label{eq:K}
+K_L=[P,\Lambda_L]
+\end{equation}
+satisfies $PK_LP=0=P'K_LP'$ and $K_L^*=-K_L$. Since $E$ commutes with $\Lambda_L$, we have $[T,\Lambda_L]=EK_LE$. Let $PE=U\sqrt T$ and $P'E=V\sqrt{1-T}$ be the polar decompositions of the operators $PE$ and $P'E$ on the half plane; they have this form because $(PE)^*PE=T$ and $(P'E)^*P'E=1-T$.\phantomsection\label{def:UV} Then
+\[
+\operatorname{Tr}\psi(T)^2EPK_LP'E=\operatorname{Tr}\psi(T)^2\sqrt T\,U^*K_LV\sqrt{1-T}=\operatorname{Tr}U^*K_LV\,w(T) ,
+\]
+and the other block $P'K_LP$ gives $\operatorname{Tr}V^*K_LU\,w(T)$, which is minus the complex conjugate. With Lemma~\ref{lem:edge},
+\begin{equation}\label{eq:step1}
+\frac{|C|}{2\pi}=\bigl|2\operatorname{Im}\operatorname{Tr}U^*K_LV\,w(T)\bigr|\le2\bigl|\operatorname{Tr}U^*K_LV\,w(T)\bigr| .
+\end{equation}
+The traces exist: $V\,w(T)=P'w_1(T)$ with $w_1=w/\sqrt{1-\lambda}\in C_c^\infty(0,1)$, and Lemma~\ref{lem:local} applies to $w_1$.
+
+\emph{Step 2: the ramp.} For real $t$, $t'$,
+\begin{equation}\label{eq:trap}
+\bigl|\varphi(t')-\varphi(t)-(t'-t)\chi(t)\chi(t')\bigr|\le c\,|t'-t|^3 ,
+\end{equation}
+and the left side vanishes if the interval between $t$ and $t'$ misses the support of $\chi$. Indeed the trapezoidal rule for $\int_t^{t'}\chi^2$ has an error of third order, and $\frac12(\chi(t)^2+\chi(t')^2)-\chi(t)\chi(t')=\frac12(\chi(t)-\chi(t'))^2$. Hence\phantomsection\label{def:RL}
+\begin{equation}\label{eq:KL}
+K_L=\frac1L\,\chi_L\,[P,Y]\,\chi_L+R_L ,\qquad \|R_L(r,r')\|\le\frac c{L^3}\,|y-y'|^3\,\|P(r,r')\| .
+\end{equation}
+The blocks of $R_L$ vanish unless the interval between $y$ and $y'$ meets a fixed interval of length $cL$. With the decay of $w_1(T)$ away from the cut, the trace norm of $R_LP'w_1(T)$ is at most $cL^{-3}\cdot L=cL^{-2}$.
+
+\emph{Step 3: Hilbert--Schmidt norms.} Put $\eta=\psi\,(\lambda(1-\lambda))^{1/4}\in C_c^\infty(0,1)$, so that $\eta^2=w$.\phantomsection\label{def:eta} Then
+\begin{equation}\label{eq:HS}
+\bigl|\operatorname{Tr}U^*\chi_L[P,Y]\chi_LV\,w(T)\bigr|=\bigl|\operatorname{Tr}(\chi_LU\eta(T))^*[P,Y]\,\chi_LV\eta(T)\bigr|\le M\,\|\chi_LU\eta(T)\|_2\,\|\chi_LV\eta(T)\|_2 .
+\end{equation}
+We claim that both squares are equal to $\operatorname{Tr}\chi_L^2w(T)+O(1)$. Take the second. With $\eta_1=\eta/\sqrt{1-\lambda}\in C_c^\infty(0,1)$ we have $V\eta(T)=P'\eta_1(T)$, and
+\[
+\|\chi_LP'\eta_1(T)\|_2^2=\operatorname{Tr}\eta_1(T)P'\chi_L^2P'\eta_1(T)=\operatorname{Tr}\eta_1(T)P'\chi_L^2\eta_1(T)+\operatorname{Tr}\eta_1(T)P'[\chi_L^2,P']\eta_1(T) .
+\]
+In the first term $P'$ stands between two operators on the half plane, so it can be replaced by $EP'E=1-T$. By cyclicity the term is $\operatorname{Tr}\chi_L^2\,\eta_1(T)^2(1-T)=\operatorname{Tr}\chi_L^2w(T)$. In the second the blocks of $[\chi_L^2,P']$ are at most $cL^{-1}|y-y'|\,\|P(r,r')\|$, and they vanish unless $y$ or $y'$ lies in an interval of length $cL$. Its trace norm is at most $c$. The first square in~\eqref{eq:HS} is treated in the same way, with $P$ and $T$ in place of $P'$ and $1-T$.
+
+\emph{Step 4: conclusion.} From~\eqref{eq:step1}, \eqref{eq:KL} and~\eqref{eq:HS},
+\begin{equation}\label{eq:final}
+\frac{|C|}{2\pi}\le\frac{2M}L\bigl(\operatorname{Tr}\chi_L^2w(T)+c\bigr)+\frac c{L^2} .
+\end{equation}
+So $\liminf_LL^{-1}\operatorname{Tr}\chi_L^2w(T)\ge|C|/(4\pi M)$, uniformly in $y_0$. For $\delta>0$ choose $\chi$ with support in $(0,1)$ and $\chi^2\le1+\delta$. Then $\chi_L^2\le(1+\delta)1_{y_0\le y<y_0+L}$, and as $\delta\to0$ the inequality passes to the sharp window. This is~\eqref{eq:main} for $f=w$, because
+\begin{equation}\label{eq:change}
+\int_0^{\pi/2}f(\sin^2a)\,da=\frac12\int_0^1\frac{f(\lambda)}{\sqrt{\lambda(1-\lambda)}}\,d\lambda ,
+\end{equation}
+and the right side is $\frac12$ for $f=w$. Let finally $f\ge0$ be continuous on $(0,1)$. There are real $\psi_p\in C_c^\infty(0,1)$, $p=1,2,\dots$, with $\psi_p^2\le f/\sqrt{\lambda(1-\lambda)}$ whose integrals $\int\psi_p^2$ tend to $\int f/\sqrt{\lambda(1-\lambda)}$. The bound for the multiples $\psi_p^2\sqrt{\lambda(1-\lambda)}\le f$ gives~\eqref{eq:main} in the limit.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,4.00);
+\begin{scope}\clip (0,0) rectangle (9.00,4.00);
+\draw[thick] (0.000,0.000) -- (0.045,0.000) -- (0.090,0.000) -- (0.135,0.000) -- (0.180,0.000) -- (0.225,0.000) -- (0.270,0.000) -- (0.315,0.000) -- (0.360,0.000) -- (0.405,0.000) -- (0.450,0.000) -- (0.495,0.000) -- (0.540,0.000) -- (0.585,0.000) -- (0.630,0.000) -- (0.675,0.000) -- (0.720,0.000) -- (0.765,0.000) -- (0.810,0.000) -- (0.855,0.000) -- (0.900,0.000) -- (0.945,0.000) -- (0.990,0.000) -- (1.035,0.000) -- (1.080,0.000) -- (1.125,0.000) -- (1.170,0.000) -- (1.215,0.000) -- (1.260,0.000) -- (1.305,0.000) -- (1.350,0.000) -- (1.395,0.000) -- (1.440,0.000) -- (1.485,0.000) -- (1.530,0.000) -- (1.575,0.000) -- (1.620,0.000) -- (1.665,0.000) -- (1.710,0.000) -- (1.755,0.000) -- (1.800,0.000) -- (1.845,0.000) -- (1.890,0.000) -- (1.935,0.000) -- (1.980,0.000) -- (2.025,0.000) -- (2.070,0.000) -- (2.115,0.000) -- (2.160,0.000) -- (2.205,0.000) -- (2.250,0.001) -- (2.295,0.001) -- (2.340,0.003) -- (2.385,0.005) -- (2.430,0.009) -- (2.475,0.013) -- (2.520,0.019) -- (2.565,0.025) -- (2.610,0.033) -- (2.655,0.042) -- (2.700,0.053) -- (2.745,0.064) -- (2.790,0.076) -- (2.835,0.090) -- (2.880,0.104) -- (2.925,0.120) -- (2.970,0.136) -- (3.015,0.153) -- (3.060,0.171) -- (3.105,0.190) -- (3.150,0.210) -- (3.195,0.231) -- (3.240,0.252) -- (3.285,0.274) -- (3.330,0.296) -- (3.375,0.319) -- (3.420,0.343) -- (3.465,0.367) -- (3.510,0.392) -- (3.555,0.417) -- (3.600,0.443) -- (3.645,0.469) -- (3.690,0.496) -- (3.735,0.523) -- (3.780,0.550) -- (3.825,0.577) -- (3.870,0.605) -- (3.915,0.634) -- (3.960,0.662) -- (4.005,0.691) -- (4.050,0.719) -- (4.095,0.748) -- (4.140,0.778) -- (4.185,0.807) -- (4.230,0.836) -- (4.275,0.866) -- (4.320,0.896) -- (4.365,0.925) -- (4.410,0.955) -- (4.455,0.985) -- (4.500,1.015) -- (4.545,1.045) -- (4.590,1.075) -- (4.635,1.104) -- (4.680,1.134) -- (4.725,1.164) -- (4.770,1.193) -- (4.815,1.222) -- (4.860,1.252) -- (4.905,1.281) -- (4.950,1.309) -- (4.995,1.338) -- (5.040,1.366) -- (5.085,1.395) -- (5.130,1.423) -- (5.175,1.450) -- (5.220,1.477) -- (5.265,1.504) -- (5.310,1.531) -- (5.355,1.557) -- (5.400,1.583) -- (5.445,1.608) -- (5.490,1.633) -- (5.535,1.657) -- (5.580,1.681) -- (5.625,1.704) -- (5.670,1.726) -- (5.715,1.748) -- (5.760,1.769) -- (5.805,1.790) -- (5.850,1.810) -- (5.895,1.829) -- (5.940,1.847) -- (5.985,1.864) -- (6.030,1.880) -- (6.075,1.896) -- (6.120,1.910) -- (6.165,1.924) -- (6.210,1.936) -- (6.255,1.947) -- (6.300,1.958) -- (6.345,1.967) -- (6.390,1.975) -- (6.435,1.981) -- (6.480,1.987) -- (6.525,1.991) -- (6.570,1.995) -- (6.615,1.997) -- (6.660,1.999) -- (6.705,1.999) -- (6.750,2.000) -- (6.795,2.000) -- (6.840,2.000) -- (6.885,2.000) -- (6.930,2.000) -- (6.975,2.000) -- (7.020,2.000) -- (7.065,2.000) -- (7.110,2.000) -- (7.155,2.000) -- (7.200,2.000) -- (7.245,2.000) -- (7.290,2.000) -- (7.335,2.000) -- (7.380,2.000) -- (7.425,2.000) -- (7.470,2.000) -- (7.515,2.000) -- (7.560,2.000) -- (7.605,2.000) -- (7.650,2.000) -- (7.695,2.000) -- (7.740,2.000) -- (7.785,2.000) -- (7.830,2.000) -- (7.875,2.000) -- (7.920,2.000) -- (7.965,2.000) -- (8.010,2.000) -- (8.055,2.000) -- (8.100,2.000) -- (8.145,2.000) -- (8.190,2.000) -- (8.235,2.000) -- (8.280,2.000) -- (8.325,2.000) -- (8.370,2.000) -- (8.415,2.000) -- (8.460,2.000) -- (8.505,2.000) -- (8.550,2.000) -- (8.595,2.000) -- (8.640,2.000) -- (8.685,2.000) -- (8.730,2.000) -- (8.775,2.000) -- (8.820,2.000) -- (8.865,2.000) -- (8.910,2.000) -- (8.955,2.000) -- (9.000,2.000);
+\end{scope}
+\begin{scope}\clip (0,0) rectangle (9.00,4.00);
+\draw[thick,dashed] (0.000,0.000) -- (0.045,0.000) -- (0.090,0.000) -- (0.135,0.000) -- (0.180,0.000) -- (0.225,0.000) -- (0.270,0.000) -- (0.315,0.000) -- (0.360,0.000) -- (0.405,0.000) -- (0.450,0.000) -- (0.495,0.000) -- (0.540,0.000) -- (0.585,0.000) -- (0.630,0.000) -- (0.675,0.000) -- (0.720,0.000) -- (0.765,0.000) -- (0.810,0.000) -- (0.855,0.000) -- (0.900,0.000) -- (0.945,0.000) -- (0.990,0.000) -- (1.035,0.000) -- (1.080,0.000) -- (1.125,0.000) -- (1.170,0.000) -- (1.215,0.000) -- (1.260,0.000) -- (1.305,0.000) -- (1.350,0.000) -- (1.395,0.000) -- (1.440,0.000) -- (1.485,0.000) -- (1.530,0.000) -- (1.575,0.000) -- (1.620,0.000) -- (1.665,0.000) -- (1.710,0.000) -- (1.755,0.000) -- (1.800,0.000) -- (1.845,0.000) -- (1.890,0.000) -- (1.935,0.000) -- (1.980,0.000) -- (2.025,0.000) -- (2.070,0.000) -- (2.115,0.000) -- (2.160,0.003) -- (2.205,0.016) -- (2.250,0.047) -- (2.295,0.100) -- (2.340,0.174) -- (2.385,0.267) -- (2.430,0.374) -- (2.475,0.492) -- (2.520,0.616) -- (2.565,0.744) -- (2.610,0.873) -- (2.655,1.002) -- (2.700,1.130) -- (2.745,1.254) -- (2.790,1.376) -- (2.835,1.493) -- (2.880,1.607) -- (2.925,1.716) -- (2.970,1.821) -- (3.015,1.921) -- (3.060,2.017) -- (3.105,2.109) -- (3.150,2.196) -- (3.195,2.279) -- (3.240,2.358) -- (3.285,2.433) -- (3.330,2.504) -- (3.375,2.571) -- (3.420,2.635) -- (3.465,2.695) -- (3.510,2.752) -- (3.555,2.805) -- (3.600,2.856) -- (3.645,2.903) -- (3.690,2.947) -- (3.735,2.989) -- (3.780,3.028) -- (3.825,3.064) -- (3.870,3.097) -- (3.915,3.128) -- (3.960,3.156) -- (4.005,3.182) -- (4.050,3.205) -- (4.095,3.226) -- (4.140,3.245) -- (4.185,3.261) -- (4.230,3.275) -- (4.275,3.287) -- (4.320,3.297) -- (4.365,3.305) -- (4.410,3.310) -- (4.455,3.313) -- (4.500,3.314) -- (4.545,3.313) -- (4.590,3.310) -- (4.635,3.305) -- (4.680,3.297) -- (4.725,3.287) -- (4.770,3.275) -- (4.815,3.261) -- (4.860,3.245) -- (4.905,3.226) -- (4.950,3.205) -- (4.995,3.182) -- (5.040,3.156) -- (5.085,3.128) -- (5.130,3.097) -- (5.175,3.064) -- (5.220,3.028) -- (5.265,2.989) -- (5.310,2.947) -- (5.355,2.903) -- (5.400,2.856) -- (5.445,2.805) -- (5.490,2.752) -- (5.535,2.695) -- (5.580,2.635) -- (5.625,2.571) -- (5.670,2.504) -- (5.715,2.433) -- (5.760,2.358) -- (5.805,2.279) -- (5.850,2.196) -- (5.895,2.109) -- (5.940,2.017) -- (5.985,1.921) -- (6.030,1.821) -- (6.075,1.716) -- (6.120,1.607) -- (6.165,1.493) -- (6.210,1.376) -- (6.255,1.254) -- (6.300,1.130) -- (6.345,1.002) -- (6.390,0.873) -- (6.435,0.744) -- (6.480,0.616) -- (6.525,0.492) -- (6.570,0.374) -- (6.615,0.267) -- (6.660,0.174) -- (6.705,0.100) -- (6.750,0.047) -- (6.795,0.016) -- (6.840,0.003) -- (6.885,0.000) -- (6.930,0.000) -- (6.975,0.000) -- (7.020,0.000) -- (7.065,0.000) -- (7.110,0.000) -- (7.155,0.000) -- (7.200,0.000) -- (7.245,0.000) -- (7.290,0.000) -- (7.335,0.000) -- (7.380,0.000) -- (7.425,0.000) -- (7.470,0.000) -- (7.515,0.000) -- (7.560,0.000) -- (7.605,0.000) -- (7.650,0.000) -- (7.695,0.000) -- (7.740,0.000) -- (7.785,0.000) -- (7.830,0.000) -- (7.875,0.000) -- (7.920,0.000) -- (7.965,0.000) -- (8.010,0.000) -- (8.055,0.000) -- (8.100,0.000) -- (8.145,0.000) -- (8.190,0.000) -- (8.235,0.000) -- (8.280,0.000) -- (8.325,0.000) -- (8.370,0.000) -- (8.415,0.000) -- (8.460,0.000) -- (8.505,0.000) -- (8.550,0.000) -- (8.595,0.000) -- (8.640,0.000) -- (8.685,0.000) -- (8.730,0.000) -- (8.775,0.000) -- (8.820,0.000) -- (8.865,0.000) -- (8.910,0.000) -- (8.955,0.000) -- (9.000,0.000);
+\end{scope}
+\node[right] at (7.400,2.240) {$\varphi$};
+\node[right] at (5.600,2.640) {$\chi^2$};
+\draw (2.000,0.000) -- +(0,0.1); \node[below] at (2.000,0.000) {$y_0$};
+\draw (7.000,0.000) -- +(0,0.1); \node[below] at (7.000,0.000) {$y_0+L$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,2.000) -- +(0.1,0); \node[left] at (0.000,2.000) {$1$};
+\node[below] at (4.50,-0.5) {position $y$ along the cut};
+\node[rotate=90] at (-0.60,2.00) {};
+\end{tikzpicture}
+\caption{The ramp $\varphi((y-y_0)/L)$ and the window $\chi^2((y-y_0)/L)$ along the cut. The current through a slow ramp is spread over the length $L$, and each piece of the cut must carry its share of the Chern number.}\label{fig:ramp}
+\end{figure}
+
+\begin{prop}\label{prop:shift}
+Let $b$ be a real function of the site and the orbital, and suppose that $b-\alpha x$ is bounded for some real $\alpha$. Then Theorem~\ref{thm:main} holds with $M$ replaced by $\|[Y+b,P]\|$, and therefore with
+\begin{equation}\label{eq:Mstar}
+M_*=\inf_b\|[Y+b,P]\| .
+\end{equation}
+\end{prop}
+\begin{proof}
+Use $\varphi((y+b-y_0)/L)$ and $\chi((y+b-y_0)/L)$ in the proof. The difference $F$ of the new and the old ramp vanishes, for given $x$, outside a set of $y$ of size $c(L+|x|)$. With Lemma~\ref{lem:local} $h(T)F$ is of trace class, and $\operatorname{Tr}h(T)[T,F]=0$ as before. Since $|b(r)-b(r')|\le c(1+|r-r'|)$, Steps 2 and 3 hold with $Y+b$ in place of $Y$. Finally the new and the old $\chi_L^2$ differ by at most $c(1+|x|)/L$ on a set of $y$ of size $c(L+|x|)$, so $\operatorname{Tr}\chi_L^2w(T)$ changes by at most a constant.
+\end{proof}
+
+With $b=\alpha x$ the coordinate along the cut may be measured along any slanted direction, and with bounded $b$ the orbitals may be moved inside their cells.
+
+\section{Consequences}\label{sec:cons}
+
+\subsection*{The bound with a gap}
+\begin{proof}[Proof of Corollary~\ref{cor:entropy}]
+The first claim is~\eqref{eq:main} with $f=s$. For the second let $D=P'[Y,P]P$. As $[Y,P]$ is off-diagonal and anti-Hermitian, $M=\|D\|$. Since $H$ commutes with $P$, we have $HD-DH=P'[H,Y]P$. The spectrum of $H$ on the range of $P'$ lies above that on the range of $P$, at distance at least $\Delta$. Hence
+\begin{equation}\label{eq:sylvester}
+D=\int_0^\infty e^{-tH}P'\,[H,Y]\,Pe^{tH}\,dt ,
+\end{equation}
+and $\|D\|\le v\int_0^\infty e^{-t\Delta}dt=v/\Delta$.
+\end{proof}
+
+There is also a form without a Hamiltonian. The test of Schur gives $M\le\sup_r\sum_{r'}|y-y'|\,\|P(r,r')\|$. So a Chern insulator whose correlations have a short range along the cut has a definite amount of entropy.
+
+\subsection*{Squares and closed forms}
+A real region has corners and a finite boundary. Let $\Omega=[0,L)^2$, let $M_X=\|[X,P]\|$ and $M_Y=\|[Y,P]\|$, and put
+\begin{equation}\label{eq:perim}
+\mathcal L=\frac{2L}{M_X}+\frac{2L}{M_Y} .
+\end{equation}
+Let $Q$ be the number of particles in $\Omega$ and $\varrho$ the reduced state of $\Omega$, with entropy $S=-\operatorname{Tr}\varrho\ln\varrho$ and R\'enyi entropies $S_2=-\ln\operatorname{Tr}\varrho^2$ and $S_\infty=-\ln\|\varrho\|$.\phantomsection\label{def:Q}
+
+\begin{cor}\label{cor:square}
+As $L\to\infty$, up to factors $1-o(1)$ on the right,
+\begin{align}
+S&\ \ge\ \frac{\ln4-1}4\,|C|\,\mathcal L=0.0966\,|C|\,\mathcal L ,\label{eq:square}\\
+\operatorname{Var}Q&\ \ge\ \frac1{32}\,|C|\,\mathcal L ,\label{eq:var}\\
+S_2&\ \ge\ \frac12\ln\!\Bigl(\frac2{1+1/\sqrt2}\Bigr)|C|\,\mathcal L=0.0792\,|C|\,\mathcal L ,\label{eq:S2}\\
+S_\infty&\ \ge\ \Bigl(\frac{\ln2}2-\frac{G}\pi\Bigr)|C|\,\mathcal L=0.0550\,|C|\,\mathcal L ,\label{eq:Sinf}
+\end{align}
+where $G=0.91597$ is Catalan's constant. For real $\theta\in[-\pi,\pi]$ the counting statistics obey
+\begin{equation}\label{eq:fcs}
+\bigl|\langle e^{i\theta Q}\rangle\bigr|\ \le\ \Bigl(\cos\frac\theta4\Bigr)^{\frac12|C|\mathcal L\,(1-o(1))} .
+\end{equation}
+In particular the mean parity $\langle(-1)^Q\rangle$ is at most $2^{-\frac14|C|\mathcal L\,(1-o(1))}$ in absolute value.
+\end{cor}
+\begin{proof}
+Let $T_\Omega$ be the restriction of $P$ to $\Omega$. Each quantity is $\operatorname{Tr}f_0(T_\Omega)$ for a function $f_0\ge0$ of one variable: $s$ for the entropy, $\lambda(1-\lambda)$ for the variance, $-\ln(\lambda^2+(1-\lambda)^2)$ for $S_2$, $-\ln\max(\lambda,1-\lambda)$ for $S_\infty$, and $-\ln|1-\lambda+\lambda e^{i\theta}|=-\frac12\ln\bigl(1-4\lambda(1-\lambda)\sin^2\frac\theta2\bigr)$ for minus the logarithm of the left side of~\eqref{eq:fcs}~\cite{KL09}.\phantomsection\label{def:f0}
+
+Take $f\in C_c^\infty(0,1)$ with $0\le f\le f_0$. Apply the argument of Lemma~\ref{lem:local} to the resolvents of $T_\Omega$ and of the restriction $T$ to the half plane that contains $\Omega$ and shares one of its sides. For $r\in\Omega$ at distance $d$ from the other three sides, the blocks $f(T_\Omega)(r,r)$ and $f(T)(r,r)$ differ by at most $c_nd^{-n}$. Take the sites at distance less than $\sqrt L$ from one side and more than $\sqrt L$ from the others. They form four disjoint strips. The errors in the proof of Theorem~\ref{thm:main} depend on $P$ only through $c_0$, $\kappa$ and $N$, so~\eqref{eq:main} holds uniformly for all translates of the cut. On each strip the sum of the traces of the blocks $f(T_\Omega)(r,r)$ is bounded below by~\eqref{eq:main} for that side, up to $o(L)$, and $f(T_\Omega)\ge0$ elsewhere. The two sides along $y$ have the constant $M_Y$ and the two along $x$ have $M_X$. So
+\begin{equation}\label{eq:four}
+\operatorname{Tr}f_0(T_\Omega)\ge\frac{|C|\,\mathcal L}{2\pi}\Bigl(\int_0^{\pi/2}f(\sin^2a)\,da-o(1)\Bigr) ,
+\end{equation}
+and $f$ can increase to $f_0$.
+
+It remains to integrate $f_0(\sin^2a)$. Here $4\lambda(1-\lambda)=\sin^22a$. The variance needs $\int_0^{\pi/2}\frac14\sin^22a\,da=\pi/16$. The identity
+\begin{equation}\label{eq:log}
+\int_0^{\pi/2}\ln(1-u\sin^22a)\,da=\pi\ln\frac{1+\sqrt{1-u}}2 ,\qquad0\le u\le1 ,
+\end{equation}
+gives $S_2$ with $u=\frac12$ and the counting statistics with $u=\sin^2\frac\theta2$, since $\frac12(1+\cos\frac\theta2)=\cos^2\frac\theta4$. For $S_\infty$ one needs $-4\int_0^{\pi/4}\ln\cos a\,da=\pi\ln2-2G$.
+\end{proof}
+
+The same proof applies to every region with long straight sides along the axes. Per unit length of one cut the constants are those of the corollary with $1/M$ in place of $\mathcal L$. Figure~\ref{fig:squares} shows squares up to side $16$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,5.00);
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick] (0.000,0.000) -- (9.000,2.627);
+\end{scope}
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick,dashed] (0.000,0.000) -- (9.000,0.850);
+\end{scope}
+\draw[fill=white] (1.059,0.524) circle (0.075);
+\draw[fill=white] (2.118,1.112) circle (0.075);
+\draw[fill=white] (3.176,1.696) circle (0.075);
+\draw[fill=white] (4.235,2.279) circle (0.075);
+\draw[fill=white] (5.294,2.863) circle (0.075);
+\draw[fill=white] (6.353,3.447) circle (0.075);
+\draw[fill=white] (7.412,4.031) circle (0.075);
+\draw[fill=white] (8.471,4.615) circle (0.075);
+\draw[fill=white] (1.059,0.163) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.118,0.336) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.176,0.509) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.235,0.682) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.294,0.855) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.353,1.028) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.412,1.201) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (8.471,1.374) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$0$};
+\draw (2.118,0.000) -- +(0,0.1); \node[below] at (2.118,0.000) {$4$};
+\draw (4.235,0.000) -- +(0,0.1); \node[below] at (4.235,0.000) {$8$};
+\draw (6.353,0.000) -- +(0,0.1); \node[below] at (6.353,0.000) {$12$};
+\draw (8.471,0.000) -- +(0,0.1); \node[below] at (8.471,0.000) {$16$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,1.000) -- +(0.1,0); \node[left] at (0.000,1.000) {$5$};
+\draw (0.000,2.000) -- +(0.1,0); \node[left] at (0.000,2.000) {$10$};
+\draw (0.000,3.000) -- +(0.1,0); \node[left] at (0.000,3.000) {$15$};
+\draw (0.000,4.000) -- +(0.1,0); \node[left] at (0.000,4.000) {$20$};
+\draw (0.000,5.000) -- +(0.1,0); \node[left] at (0.000,5.000) {$25$};
+\node[below] at (4.50,-0.5) {side $L$ of the square};
+\node[rotate=90] at (-1.05,2.50) {entropy, variance};
+\end{tikzpicture}
+\caption{Entropy (circles) and number variance (triangles) of a square of side $L$ in the model~\eqref{eq:qwz} at mass $-1$, where $M_X=M_Y=1/2$. Solid and dashed line: the bounds~\eqref{eq:square} and~\eqref{eq:var}, which are $0.773\,L$ and $0.25\,L$.}\label{fig:squares}
+\end{figure}
+
+Table~\ref{tab:closed} lists the constants with the values for two models. In the entanglement energy $\varepsilon=\ln((1-\lambda)/\lambda)$ the density~\eqref{eq:arcsine} reads\phantomsection\label{def:eps}
+\begin{equation}\label{eq:energy}
+\frac{|C|}{8\pi M}\,\frac{d\varepsilon}{\cosh(\varepsilon/2)} ,
+\end{equation}
+and Lemma~\ref{lem:speed} says that a branch has $|d\varepsilon/dk|\le4M\cosh(\varepsilon/2)$. So $4M$ is the largest speed of the entanglement edge mode at $\varepsilon=0$.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llccc}
+\toprule
+quantity & constant & value & lattice model & Landau level\\
+\midrule
+entropy $S$ & $\frac14(\ln4-1)$ & $0.0966$ & $0.1824$ & $0.1437$\\
+R\'enyi entropy $S_2$ & $\frac12\ln\frac{2}{1+1/\sqrt2}$ & $0.0792$ & $0.1306$ & $0.1120$\\
+R\'enyi entropy $S_\infty$ & $\frac12\ln2-G/\pi$ & $0.0550$ & $0.0836$ & $0.0760$\\
+number variance & $\frac1{32}$ & $0.0312$ & $0.0541$ & $0.0449$\\
+$-\ln|\langle(-1)^Q\rangle|$ & $\frac14\ln2$ & $0.1733$ & $0.2372$ & $0.2328$\\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\caption{The constants of Corollary~\ref{cor:square}. The last two columns give the product of $M$ and the quantity per unit length of the cut for the model~\eqref{eq:qwz} at mass $-1$ and for the lowest Landau level.}\label{tab:closed}
+\end{table}
+
+\subsection*{Spin, superconductors and pumps}
+Three variants follow with little work.
+
+\emph{Spin.} If $P=P_\uparrow\oplus P_\downarrow$ then the levels of the two spins are counted separately, and $|C|$ may be replaced by $|C_\uparrow|+|C_\downarrow|$ with the larger of the two constants $M$. A quantum spin Hall insulator with conserved spin has $C=0$ and $C_\uparrow=-C_\downarrow=\pm1$, so the bound holds with $2$ in place of $|C|$. Without conserved spin, but with translation invariance along the cut and an odd time reversal, $T(k)$ and $T(-k)$ have the same levels. If the $\mathbb Z_2$ index of the edge operator $T$ is odd, every value in $(0,1)$ is crossed an odd number of times for $k\in(0,\pi)$, so $\nu(a)\ge2$ in~\eqref{eq:coarea}, and the factor is again $2$. Graf and Porta~\cite{GP13} proved the equality of this index with the bulk index for Hamiltonians with hopping between neighbouring columns.
+
+\emph{Superconductors.} In the mean-field description $P$ acts on particles and holes together and the entropy is $\frac12\operatorname{Tr}s(T)$. So the entropy per unit length is at least half of~\eqref{eq:S}, with $C$ the number of chiral Majorana modes at an edge.
+
+\emph{Pumps.} Let $P(t)$, $0\le t\le t_1$, be a closed differentiable loop of projections on $\ell^2(\mathbb Z)\otimes\mathbb C^N$ with exponential decay, for instance the ground states of an insulating chain that is driven around a cycle. The chain pumps an integer charge $C$ per cycle~\cite{Tho83}. The proof in Section~\ref{sec:angles} with $t$ in place of $k$ shows that the entropy $S(t)$ of the half chain satisfies\phantomsection\label{def:pump}
+\begin{equation}\label{eq:pump}
+\int_0^{t_1}S(t)\,dt\ \ge\ \frac\pi2(\ln4-1)\,\frac{|C|}{\max_t\|\partial_tP(t)\|} .
+\end{equation}
+So a pump that moves a charge cannot stay in product states. If the loop is run through with $\|\partial_tP\|\le\omega$, the integral of the entropy over a cycle is at least $0.607\,|C|/\omega$.\phantomsection\label{def:omega}
+
+\section{The constant is optimal}\label{sec:sharp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Let $\zeta_x$ and $\zeta'_x$ be the two orbitals at the position $x$ on a line. Let $\beta(k)$ increase from $0$ to $\pi$ while $k$ runs from $0$ to $2\pi$, and put\phantomsection\label{def:beta}
+\begin{equation}\label{eq:pumpstates}
+\xi_x(k)=\begin{cases}\cos\beta\;\zeta_x+\sin\beta\;\zeta'_x,&0\le\beta\le\pi/2,\\ \sin\beta\;\zeta'_x-\cos\beta\;\zeta_{x+1},&\pi/2\le\beta\le\pi,\end{cases}\qquad P(k)=\sum_x|\xi_x(k)\rangle\langle\xi_x(k)| .
+\end{equation}
+At $\beta=\pi$ the state $\zeta_x$ has moved to $\zeta_{x+1}$, so $P(k)$ is periodic and $|C|=1$. In each half of the cycle the states rotate in planes that are orthogonal to each other, so $\|\partial_kP(k)\|=\beta'(k)$. The cut in front of $x=0$ is crossed by $\xi_{-1}$ alone, and only in the second half. The single level is $\cos^2\beta=\sin^2a$ with $a=\beta-\pi/2$, and it moves with the speed $\beta'(k)$ (Figure~\ref{fig:pump}).
+
+At constant speed $\beta'=1/2$ we have $M=1/2$, and the trace of $f(T)$ per unit length is
+\[
+\frac1{2\pi}\int_\pi^{2\pi}f\bigl(\sin^2a(k)\bigr)\,dk=\frac1\pi\int_0^{\pi/2}f(\sin^2a)\,da ,
+\]
+which is the right side of~\eqref{eq:main}. This loop has corners at $k=0$ and $k=\pi$. For $\delta>0$ choose instead a smooth $\beta$ with $\beta'\le\frac12+\delta$, with equality outside two intervals of length $c\delta$ around these points and with all derivatives zero at the two points. The loop is then smooth, $M\le\frac12+\delta$, and as $\delta\to0$ the trace of $s(T)$ per unit length tends to the same limit, because the extra time is spent at angles near $0$ and $\pi/2$, where $s$ is small.
+
+The blocks of this $P$ decay faster than every power of $|y-y'|$. To have~\eqref{eq:decay}, let $H_p(k)$, $p=1,2,\dots$, be the means of Fej\'er of the function $k\mapsto1-2P(k)$. They are trigonometric polynomials in $k$ with hopping between neighbouring $x$ only, and they converge to $1-2P$ in norm together with their first derivatives. So for large $p$ the operator $H_p$ has a gap at $0$ and hopping of finite range, its projection $P_p$ onto negative energies satisfies~\eqref{eq:decay}, $|C|=1$, and $\|\partial_kP_p\|\to\|\partial_kP\|$ uniformly in $k$. Finally $s(T_p(k))\to s(T(k))$ in norm, where $T_p=EP_pE$. The diagonal blocks at $x\ge x_0$ contribute little to the trace: $s(\lambda)\le c\sqrt{\lambda(1-\lambda)}$, and by~\eqref{eq:TT} and the inequality of Cauchy and Schwarz a diagonal element of $\sqrt{T_p-T_p^2}$ at $x$ is at most the norm of $(1-E)P_p$ on that orbital, which decays exponentially in $x$, uniformly in $p$ and $k$. So the entropy per unit length converges as well.
+
+For $H=1-2P$ the gap is $\Delta=2$ and $[H,Y]=-2[P,Y]$ has norm $v=2M$. So $v/\Delta=M$, and the two bounds of Corollary~\ref{cor:entropy} coincide.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,4.00);
+\begin{scope}\clip (0,0) rectangle (9.00,4.00);
+\draw[very thick] (0.000,0.000) -- (4.500,0.000);
+\end{scope}
+\begin{scope}\clip (0,0) rectangle (9.00,4.00);
+\draw[thick] (4.500,0.000) -- (9.000,4.000);
+\end{scope}
+\begin{scope}\clip (0,0) rectangle (9.00,4.00);
+\draw[thick,dashed] (4.500,0.000) -- (4.511,0.001) -- (4.522,0.001) -- (4.534,0.001) -- (4.545,0.001) -- (4.556,0.002) -- (4.568,0.002) -- (4.579,0.003) -- (4.590,0.003) -- (4.601,0.004) -- (4.612,0.005) -- (4.624,0.005) -- (4.635,0.006) -- (4.646,0.007) -- (4.657,0.008) -- (4.669,0.009) -- (4.680,0.011) -- (4.691,0.012) -- (4.702,0.014) -- (4.714,0.015) -- (4.725,0.017) -- (4.736,0.019) -- (4.747,0.021) -- (4.759,0.024) -- (4.770,0.026) -- (4.781,0.029) -- (4.792,0.032) -- (4.804,0.036) -- (4.815,0.040) -- (4.826,0.043) -- (4.837,0.048) -- (4.849,0.052) -- (4.860,0.057) -- (4.871,0.062) -- (4.883,0.068) -- (4.894,0.074) -- (4.905,0.080) -- (4.916,0.087) -- (4.928,0.093) -- (4.939,0.101) -- (4.950,0.108) -- (4.961,0.116) -- (4.973,0.124) -- (4.984,0.133) -- (4.995,0.141) -- (5.006,0.150) -- (5.018,0.159) -- (5.029,0.169) -- (5.040,0.179) -- (5.051,0.188) -- (5.062,0.199) -- (5.074,0.209) -- (5.085,0.219) -- (5.096,0.230) -- (5.107,0.241) -- (5.119,0.252) -- (5.130,0.263) -- (5.141,0.274) -- (5.152,0.285) -- (5.164,0.296) -- (5.175,0.308) -- (5.186,0.319) -- (5.197,0.331) -- (5.209,0.342) -- (5.220,0.354) -- (5.231,0.366) -- (5.242,0.377) -- (5.254,0.389) -- (5.265,0.401) -- (5.276,0.413) -- (5.288,0.425) -- (5.299,0.437) -- (5.310,0.449) -- (5.321,0.461) -- (5.333,0.473) -- (5.344,0.485) -- (5.355,0.497) -- (5.366,0.509) -- (5.378,0.521) -- (5.389,0.533) -- (5.400,0.545) -- (5.411,0.557) -- (5.423,0.569) -- (5.434,0.581) -- (5.445,0.594) -- (5.456,0.606) -- (5.467,0.618) -- (5.479,0.630) -- (5.490,0.642) -- (5.501,0.654) -- (5.513,0.666) -- (5.524,0.679) -- (5.535,0.691) -- (5.546,0.703) -- (5.558,0.715) -- (5.569,0.727) -- (5.580,0.739) -- (5.591,0.751) -- (5.603,0.764) -- (5.614,0.776) -- (5.625,0.788) -- (5.636,0.800) -- (5.647,0.812) -- (5.659,0.825) -- (5.670,0.837) -- (5.681,0.849) -- (5.693,0.861) -- (5.704,0.873) -- (5.715,0.885) -- (5.726,0.898) -- (5.737,0.910) -- (5.749,0.922) -- (5.760,0.934) -- (5.771,0.946) -- (5.783,0.958) -- (5.794,0.971) -- (5.805,0.983) -- (5.816,0.995) -- (5.827,1.007) -- (5.839,1.019) -- (5.850,1.032) -- (5.861,1.044) -- (5.872,1.056) -- (5.884,1.068) -- (5.895,1.080) -- (5.906,1.092) -- (5.917,1.105) -- (5.929,1.117) -- (5.940,1.129) -- (5.951,1.141) -- (5.963,1.153) -- (5.974,1.166) -- (5.985,1.178) -- (5.996,1.190) -- (6.008,1.202) -- (6.019,1.214) -- (6.030,1.226) -- (6.041,1.239) -- (6.053,1.251) -- (6.064,1.263) -- (6.075,1.275) -- (6.086,1.287) -- (6.098,1.300) -- (6.109,1.312) -- (6.120,1.324) -- (6.131,1.336) -- (6.143,1.348) -- (6.154,1.360) -- (6.165,1.373) -- (6.176,1.385) -- (6.187,1.397) -- (6.199,1.409) -- (6.210,1.421) -- (6.221,1.434) -- (6.232,1.446) -- (6.244,1.458) -- (6.255,1.470) -- (6.266,1.482) -- (6.277,1.494) -- (6.289,1.507) -- (6.300,1.519) -- (6.311,1.531) -- (6.322,1.543) -- (6.334,1.555) -- (6.345,1.568) -- (6.356,1.580) -- (6.368,1.592) -- (6.379,1.604) -- (6.390,1.616) -- (6.401,1.628) -- (6.413,1.641) -- (6.424,1.653) -- (6.435,1.665) -- (6.446,1.677) -- (6.458,1.689) -- (6.469,1.702) -- (6.480,1.714) -- (6.491,1.726) -- (6.503,1.738) -- (6.514,1.750) -- (6.525,1.762) -- (6.536,1.775) -- (6.548,1.787) -- (6.559,1.799) -- (6.570,1.811) -- (6.581,1.823) -- (6.592,1.836) -- (6.604,1.848) -- (6.615,1.860) -- (6.626,1.872) -- (6.637,1.884) -- (6.649,1.896) -- (6.660,1.909) -- (6.671,1.921) -- (6.683,1.933) -- (6.694,1.945) -- (6.705,1.957) -- (6.716,1.970) -- (6.728,1.982) -- (6.739,1.994) -- (6.750,2.006) -- (6.761,2.018) -- (6.772,2.030) -- (6.784,2.043) -- (6.795,2.055) -- (6.806,2.067) -- (6.817,2.079) -- (6.829,2.091) -- (6.840,2.104) -- (6.851,2.116) -- (6.863,2.128) -- (6.874,2.140) -- (6.885,2.152) -- (6.896,2.164) -- (6.908,2.177) -- (6.919,2.189) -- (6.930,2.201) -- (6.941,2.213) -- (6.952,2.225) -- (6.964,2.238) -- (6.975,2.250) -- (6.986,2.262) -- (6.997,2.274) -- (7.009,2.286) -- (7.020,2.298) -- (7.031,2.311) -- (7.042,2.323) -- (7.054,2.335) -- (7.065,2.347) -- (7.076,2.359) -- (7.088,2.372) -- (7.099,2.384) -- (7.110,2.396) -- (7.121,2.408) -- (7.133,2.420) -- (7.144,2.432) -- (7.155,2.445) -- (7.166,2.457) -- (7.178,2.469) -- (7.189,2.481) -- (7.200,2.493) -- (7.211,2.506) -- (7.223,2.518) -- (7.234,2.530) -- (7.245,2.542) -- (7.256,2.554) -- (7.268,2.566) -- (7.279,2.579) -- (7.290,2.591) -- (7.301,2.603) -- (7.312,2.615) -- (7.324,2.627) -- (7.335,2.640) -- (7.346,2.652) -- (7.357,2.664) -- (7.369,2.676) -- (7.380,2.688) -- (7.391,2.700) -- (7.402,2.713) -- (7.414,2.725) -- (7.425,2.737) -- (7.436,2.749) -- (7.447,2.761) -- (7.459,2.774) -- (7.470,2.786) -- (7.481,2.798) -- (7.492,2.810) -- (7.504,2.822) -- (7.515,2.834) -- (7.526,2.847) -- (7.537,2.859) -- (7.549,2.871) -- (7.560,2.883) -- (7.571,2.895) -- (7.583,2.908) -- (7.594,2.920) -- (7.605,2.932) -- (7.616,2.944) -- (7.628,2.956) -- (7.639,2.968) -- (7.650,2.981) -- (7.661,2.993) -- (7.673,3.005) -- (7.684,3.017) -- (7.695,3.029) -- (7.706,3.042) -- (7.718,3.054) -- (7.729,3.066) -- (7.740,3.078) -- (7.751,3.090) -- (7.763,3.102) -- (7.774,3.115) -- (7.785,3.127) -- (7.796,3.139) -- (7.808,3.151) -- (7.819,3.163) -- (7.830,3.175) -- (7.841,3.188) -- (7.853,3.200) -- (7.864,3.212) -- (7.875,3.224) -- (7.886,3.236) -- (7.897,3.249) -- (7.909,3.261) -- (7.920,3.273) -- (7.931,3.285) -- (7.942,3.297) -- (7.954,3.309) -- (7.965,3.321) -- (7.976,3.334) -- (7.987,3.346) -- (7.999,3.358) -- (8.010,3.370) -- (8.021,3.382) -- (8.032,3.394) -- (8.044,3.406) -- (8.055,3.419) -- (8.066,3.431) -- (8.078,3.443) -- (8.089,3.455) -- (8.100,3.467) -- (8.111,3.479) -- (8.123,3.491) -- (8.134,3.503) -- (8.145,3.515) -- (8.156,3.527) -- (8.168,3.539) -- (8.179,3.551) -- (8.190,3.563) -- (8.201,3.575) -- (8.213,3.587) -- (8.224,3.599) -- (8.235,3.611) -- (8.246,3.623) -- (8.258,3.634) -- (8.269,3.646) -- (8.280,3.658) -- (8.291,3.669) -- (8.303,3.681) -- (8.314,3.692) -- (8.325,3.704) -- (8.336,3.715) -- (8.348,3.726) -- (8.359,3.737) -- (8.370,3.748) -- (8.381,3.759) -- (8.393,3.770) -- (8.404,3.781) -- (8.415,3.791) -- (8.426,3.801) -- (8.437,3.812) -- (8.449,3.821) -- (8.460,3.831) -- (8.471,3.841) -- (8.482,3.850) -- (8.494,3.859) -- (8.505,3.867) -- (8.516,3.876) -- (8.527,3.884) -- (8.539,3.892) -- (8.550,3.899) -- (8.561,3.907) -- (8.572,3.913) -- (8.584,3.920) -- (8.595,3.926) -- (8.606,3.932) -- (8.617,3.938) -- (8.629,3.943) -- (8.640,3.948) -- (8.651,3.952) -- (8.662,3.957) -- (8.674,3.960) -- (8.685,3.964) -- (8.696,3.968) -- (8.707,3.971) -- (8.719,3.974) -- (8.730,3.976) -- (8.741,3.979) -- (8.752,3.981) -- (8.764,3.983) -- (8.775,3.985) -- (8.786,3.986) -- (8.797,3.988) -- (8.809,3.989) -- (8.820,3.991) -- (8.831,3.992) -- (8.842,3.993) -- (8.854,3.994) -- (8.865,3.995) -- (8.876,3.995) -- (8.887,3.996) -- (8.899,3.997) -- (8.910,3.997) -- (8.921,3.998) -- (8.932,3.998) -- (8.944,3.999) -- (8.955,3.999) -- (8.966,3.999) -- (8.978,3.999) -- (8.989,4.000) -- (9.000,4.000);
+\end{scope}
+\node[right] at (0.501,0.560) {rotation inside the cells};
+\node[right] at (2.435,3.056) {rotation across the cut};
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$0$};
+\draw (4.500,0.000) -- +(0,0.1); \node[below] at (4.500,0.000) {$\pi$};
+\draw (9.000,0.000) -- +(0,0.1); \node[below] at (9.000,0.000) {$2\pi$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,2.000) -- +(0.1,0); \node[left] at (0.000,2.000) {$\pi/4$};
+\draw (0.000,4.000) -- +(0.1,0); \node[left] at (0.000,4.000) {$\pi/2$};
+\node[below] at (4.50,-0.5) {momentum $k$ along the cut};
+\node[rotate=90] at (-1.05,2.00) {angle $a$};
+\end{tikzpicture}
+\caption{The level of the extremal model at the cut. In the first half of the cycle the states rotate inside the cells and there is no level in $(0,1)$. In the second half the angle runs from $0$ to $\pi/2$ at the constant speed $M=1/2$. Dashed: a smooth loop with a slightly larger speed in the middle.}\label{fig:pump}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,3.20);
+\begin{scope}\clip (0,0) rectangle (9.00,3.20);
+\draw[thick] (0.000,0.000) -- (0.022,0.000) -- (0.045,0.000) -- (0.068,0.000) -- (0.090,0.000) -- (0.113,0.000) -- (0.135,0.000) -- (0.158,0.000) -- (0.180,0.000) -- (0.202,0.000) -- (0.225,0.000) -- (0.247,0.000) -- (0.270,0.000) -- (0.292,0.000) -- (0.315,0.000) -- (0.337,0.000) -- (0.360,0.000) -- (0.383,0.000) -- (0.405,0.000) -- (0.427,0.000) -- (0.450,0.000) -- (0.473,0.000) -- (0.495,0.000) -- (0.517,0.000) -- (0.540,0.000) -- (0.562,0.000) -- (0.585,0.000) -- (0.608,0.000) -- (0.630,0.000) -- (0.653,0.000) -- (0.675,0.000) -- (0.698,0.000) -- (0.720,0.000) -- (0.743,0.000) -- (0.765,0.000) -- (0.787,0.000) -- (0.810,0.000) -- (0.833,0.000) -- (0.855,0.000) -- (0.878,0.000) -- (0.900,0.000) -- (0.922,0.000) -- (0.945,0.000) -- (0.968,0.000) -- (0.990,0.000) -- (1.012,0.000) -- (1.035,0.000) -- (1.058,0.000) -- (1.080,0.000) -- (1.103,0.000) -- (1.125,0.000) -- (1.147,0.000) -- (1.170,0.000) -- (1.193,0.000) -- (1.215,0.000) -- (1.238,0.000) -- (1.260,0.000) -- (1.282,0.000) -- (1.305,0.000) -- (1.327,0.000) -- (1.350,0.000) -- (1.373,0.000) -- (1.395,0.000) -- (1.417,0.000) -- (1.440,0.000) -- (1.463,0.000) -- (1.485,0.000) -- (1.508,0.000) -- (1.530,0.000) -- (1.553,0.000) -- (1.575,0.000) -- (1.598,0.000) -- (1.620,0.000) -- (1.643,0.000) -- (1.665,0.000) -- (1.688,0.000) -- (1.710,0.000) -- (1.732,0.000) -- (1.755,0.000) -- (1.778,0.000) -- (1.800,0.000) -- (1.822,0.000) -- (1.845,0.000) -- (1.868,0.000) -- (1.890,0.000) -- (1.912,0.000) -- (1.935,0.000) -- (1.957,0.000) -- (1.980,0.000) -- (2.002,0.000) -- (2.025,0.000) -- (2.047,0.000) -- (2.070,0.000) -- (2.092,0.000) -- (2.115,0.000) -- (2.137,0.000) -- (2.160,0.000) -- (2.183,0.000) -- (2.205,0.000) -- (2.228,0.000) -- (2.250,0.000) -- (2.272,0.000) -- (2.295,0.000) -- (2.317,0.000) -- (2.340,0.000) -- (2.363,0.000) -- (2.385,0.000) -- (2.408,0.000) -- (2.430,0.000) -- (2.452,0.000) -- (2.475,0.000) -- (2.498,0.000) -- (2.520,0.000) -- (2.542,0.000) -- (2.565,0.000) -- (2.588,0.000) -- (2.610,0.000) -- (2.632,0.000) -- (2.655,0.000) -- (2.677,0.000) -- (2.700,0.000) -- (2.723,0.000) -- (2.745,0.000) -- (2.768,0.000) -- (2.790,0.000) -- (2.812,0.000) -- (2.835,0.000) -- (2.857,0.000) -- (2.880,0.000) -- (2.902,0.000) -- (2.925,0.000) -- (2.948,0.000) -- (2.970,0.000) -- (2.993,0.000) -- (3.015,0.000) -- (3.038,0.000) -- (3.060,0.000) -- (3.083,0.000) -- (3.105,0.000) -- (3.128,0.000) -- (3.150,0.000) -- (3.172,0.000) -- (3.195,0.000) -- (3.218,0.000) -- (3.240,0.000) -- (3.262,0.000) -- (3.285,0.000) -- (3.308,0.000) -- (3.330,0.000) -- (3.353,0.000) -- (3.375,0.000) -- (3.397,0.000) -- (3.420,0.000) -- (3.442,0.000) -- (3.465,0.000) -- (3.488,0.000) -- (3.510,0.000) -- (3.532,0.000) -- (3.555,0.000) -- (3.578,0.000) -- (3.600,0.000) -- (3.622,0.000) -- (3.645,0.000) -- (3.667,0.000) -- (3.690,0.000) -- (3.712,0.000) -- (3.735,0.000) -- (3.758,0.000) -- (3.780,0.000) -- (3.802,0.000) -- (3.825,0.000) -- (3.848,0.000) -- (3.870,0.000) -- (3.892,0.000) -- (3.915,0.000) -- (3.937,0.000) -- (3.960,0.000) -- (3.983,0.000) -- (4.005,0.000) -- (4.027,0.000) -- (4.050,0.000) -- (4.072,0.000) -- (4.095,0.000) -- (4.117,0.000) -- (4.140,0.000) -- (4.163,0.000) -- (4.185,0.000) -- (4.208,0.000) -- (4.230,0.000) -- (4.253,0.000) -- (4.275,0.000) -- (4.297,0.000) -- (4.320,0.000) -- (4.343,0.000) -- (4.365,0.000) -- (4.388,0.000) -- (4.410,0.000) -- (4.433,0.000) -- (4.455,0.000) -- (4.478,0.000) -- (4.500,0.000) -- (4.522,0.000) -- (4.545,0.001) -- (4.568,0.002) -- (4.590,0.003) -- (4.612,0.005) -- (4.635,0.007) -- (4.657,0.010) -- (4.680,0.013) -- (4.702,0.016) -- (4.725,0.020) -- (4.747,0.024) -- (4.770,0.028) -- (4.792,0.033) -- (4.815,0.039) -- (4.837,0.044) -- (4.860,0.050) -- (4.883,0.057) -- (4.905,0.064) -- (4.928,0.071) -- (4.950,0.078) -- (4.973,0.086) -- (4.995,0.095) -- (5.018,0.103) -- (5.040,0.112) -- (5.062,0.122) -- (5.085,0.132) -- (5.107,0.142) -- (5.130,0.152) -- (5.152,0.163) -- (5.175,0.174) -- (5.197,0.186) -- (5.220,0.198) -- (5.242,0.210) -- (5.265,0.223) -- (5.288,0.236) -- (5.310,0.249) -- (5.333,0.263) -- (5.355,0.277) -- (5.377,0.291) -- (5.400,0.306) -- (5.423,0.321) -- (5.445,0.336) -- (5.468,0.351) -- (5.490,0.367) -- (5.513,0.383) -- (5.535,0.400) -- (5.557,0.417) -- (5.580,0.434) -- (5.602,0.451) -- (5.625,0.469) -- (5.648,0.487) -- (5.670,0.505) -- (5.693,0.523) -- (5.715,0.542) -- (5.738,0.561) -- (5.760,0.580) -- (5.783,0.600) -- (5.805,0.619) -- (5.827,0.639) -- (5.850,0.660) -- (5.872,0.680) -- (5.895,0.701) -- (5.918,0.722) -- (5.940,0.743) -- (5.963,0.764) -- (5.985,0.786) -- (6.008,0.807) -- (6.030,0.829) -- (6.053,0.851) -- (6.075,0.874) -- (6.098,0.896) -- (6.120,0.919) -- (6.143,0.942) -- (6.165,0.965) -- (6.188,0.988) -- (6.210,1.011) -- (6.232,1.034) -- (6.255,1.058) -- (6.277,1.082) -- (6.300,1.106) -- (6.322,1.130) -- (6.345,1.154) -- (6.368,1.178) -- (6.390,1.202) -- (6.413,1.226) -- (6.435,1.251) -- (6.458,1.276) -- (6.480,1.300) -- (6.503,1.325) -- (6.525,1.350) -- (6.548,1.375) -- (6.570,1.399) -- (6.592,1.424) -- (6.615,1.449) -- (6.638,1.474) -- (6.660,1.500) -- (6.683,1.525) -- (6.705,1.550) -- (6.728,1.575) -- (6.750,1.600) -- (6.772,1.625) -- (6.795,1.650) -- (6.817,1.675) -- (6.840,1.700) -- (6.863,1.726) -- (6.885,1.751) -- (6.908,1.776) -- (6.930,1.801) -- (6.952,1.825) -- (6.975,1.850) -- (6.997,1.875) -- (7.020,1.900) -- (7.042,1.924) -- (7.065,1.949) -- (7.088,1.974) -- (7.110,1.998) -- (7.133,2.022) -- (7.155,2.046) -- (7.178,2.070) -- (7.200,2.094) -- (7.223,2.118) -- (7.245,2.142) -- (7.268,2.166) -- (7.290,2.189) -- (7.312,2.212) -- (7.335,2.235) -- (7.357,2.258) -- (7.380,2.281) -- (7.402,2.304) -- (7.425,2.326) -- (7.447,2.349) -- (7.470,2.371) -- (7.492,2.393) -- (7.515,2.414) -- (7.537,2.436) -- (7.560,2.457) -- (7.582,2.478) -- (7.605,2.499) -- (7.627,2.520) -- (7.650,2.540) -- (7.672,2.561) -- (7.695,2.581) -- (7.718,2.600) -- (7.740,2.620) -- (7.763,2.639) -- (7.785,2.658) -- (7.808,2.677) -- (7.830,2.695) -- (7.853,2.713) -- (7.875,2.731) -- (7.897,2.749) -- (7.920,2.766) -- (7.942,2.783) -- (7.965,2.800) -- (7.987,2.817) -- (8.010,2.833) -- (8.032,2.849) -- (8.055,2.864) -- (8.077,2.879) -- (8.100,2.894) -- (8.123,2.909) -- (8.145,2.923) -- (8.168,2.937) -- (8.190,2.951) -- (8.213,2.964) -- (8.235,2.977) -- (8.258,2.990) -- (8.280,3.002) -- (8.303,3.014) -- (8.325,3.026) -- (8.348,3.037) -- (8.370,3.048) -- (8.393,3.058) -- (8.415,3.068) -- (8.437,3.078) -- (8.460,3.088) -- (8.482,3.097) -- (8.505,3.105) -- (8.527,3.114) -- (8.550,3.122) -- (8.572,3.129) -- (8.595,3.136) -- (8.617,3.143) -- (8.640,3.150) -- (8.662,3.156) -- (8.685,3.161) -- (8.707,3.167) -- (8.730,3.172) -- (8.752,3.176) -- (8.775,3.180) -- (8.797,3.184) -- (8.820,3.187) -- (8.842,3.190) -- (8.865,3.193) -- (8.887,3.195) -- (8.910,3.197) -- (8.933,3.198) -- (8.955,3.199) -- (8.978,3.200) -- (9.000,3.200);
+\end{scope}
+\begin{scope}\clip (0,0) rectangle (9.00,3.20);
+\draw[thick,dashed] (0.000,0.000) -- (0.022,0.000) -- (0.045,0.000) -- (0.068,0.000) -- (0.090,0.000) -- (0.113,0.000) -- (0.135,0.000) -- (0.158,0.000) -- (0.180,0.000) -- (0.202,0.000) -- (0.225,0.000) -- (0.247,0.000) -- (0.270,0.000) -- (0.292,0.000) -- (0.315,0.000) -- (0.337,0.000) -- (0.360,0.000) -- (0.383,0.000) -- (0.405,0.000) -- (0.427,0.000) -- (0.450,0.000) -- (0.473,0.000) -- (0.495,0.000) -- (0.517,0.000) -- (0.540,0.000) -- (0.562,0.000) -- (0.585,0.000) -- (0.608,0.000) -- (0.630,0.000) -- (0.653,0.000) -- (0.675,0.000) -- (0.698,0.000) -- (0.720,0.000) -- (0.743,0.000) -- (0.765,0.000) -- (0.787,0.000) -- (0.810,0.000) -- (0.833,0.000) -- (0.855,0.000) -- (0.878,0.000) -- (0.900,0.000) -- (0.922,0.000) -- (0.945,0.000) -- (0.968,0.000) -- (0.990,0.000) -- (1.012,0.000) -- (1.035,0.000) -- (1.058,0.000) -- (1.080,0.000) -- (1.103,0.000) -- (1.125,0.000) -- (1.147,0.000) -- (1.170,0.000) -- (1.193,0.000) -- (1.215,0.000) -- (1.238,0.000) -- (1.260,0.000) -- (1.282,0.000) -- (1.305,0.000) -- (1.327,0.000) -- (1.350,0.000) -- (1.373,0.000) -- (1.395,0.000) -- (1.417,0.000) -- (1.440,0.000) -- (1.463,0.000) -- (1.485,0.000) -- (1.508,0.000) -- (1.530,0.000) -- (1.553,0.000) -- (1.575,0.000) -- (1.598,0.000) -- (1.620,0.000) -- (1.643,0.000) -- (1.665,0.000) -- (1.688,0.000) -- (1.710,0.000) -- (1.732,0.000) -- (1.755,0.000) -- (1.778,0.000) -- (1.800,0.000) -- (1.822,0.000) -- (1.845,0.000) -- (1.868,0.000) -- (1.890,0.000) -- (1.912,0.000) -- (1.935,0.000) -- (1.957,0.000) -- (1.980,0.000) -- (2.002,0.000) -- (2.025,0.000) -- (2.047,0.000) -- (2.070,0.000) -- (2.092,0.000) -- (2.115,0.000) -- (2.137,0.000) -- (2.160,0.000) -- (2.183,0.000) -- (2.205,0.000) -- (2.228,0.000) -- (2.250,0.000) -- (2.272,0.000) -- (2.295,0.000) -- (2.317,0.000) -- (2.340,0.000) -- (2.363,0.000) -- (2.385,0.000) -- (2.408,0.000) -- (2.430,0.000) -- (2.452,0.000) -- (2.475,0.000) -- (2.498,0.000) -- (2.520,0.000) -- (2.542,0.000) -- (2.565,0.000) -- (2.588,0.000) -- (2.610,0.000) -- (2.632,0.000) -- (2.655,0.000) -- (2.677,0.000) -- (2.700,0.000) -- (2.723,0.000) -- (2.745,0.000) -- (2.768,0.000) -- (2.790,0.000) -- (2.812,0.000) -- (2.835,0.000) -- (2.857,0.000) -- (2.880,0.000) -- (2.902,0.000) -- (2.925,0.000) -- (2.948,0.000) -- (2.970,0.000) -- (2.993,0.000) -- (3.015,0.000) -- (3.038,0.000) -- (3.060,0.000) -- (3.083,0.000) -- (3.105,0.000) -- (3.128,0.000) -- (3.150,0.000) -- (3.172,0.000) -- (3.195,0.000) -- (3.218,0.000) -- (3.240,0.000) -- (3.262,0.000) -- (3.285,0.000) -- (3.308,0.000) -- (3.330,0.000) -- (3.353,0.000) -- (3.375,0.000) -- (3.397,0.000) -- (3.420,0.000) -- (3.442,0.000) -- (3.465,0.000) -- (3.488,0.000) -- (3.510,0.000) -- (3.532,0.000) -- (3.555,0.000) -- (3.578,0.000) -- (3.600,0.000) -- (3.622,0.000) -- (3.645,0.000) -- (3.667,0.000) -- (3.690,0.000) -- (3.712,0.000) -- (3.735,0.000) -- (3.758,0.000) -- (3.780,0.000) -- (3.802,0.000) -- (3.825,0.000) -- (3.848,0.000) -- (3.870,0.000) -- (3.892,0.000) -- (3.915,0.000) -- (3.937,0.000) -- (3.960,0.000) -- (3.983,0.000) -- (4.005,0.000) -- (4.027,0.000) -- (4.050,0.000) -- (4.072,0.000) -- (4.095,0.000) -- (4.117,0.000) -- (4.140,0.000) -- (4.163,0.000) -- (4.185,0.000) -- (4.208,0.000) -- (4.230,0.000) -- (4.253,0.000) -- (4.275,0.000) -- (4.297,0.000) -- (4.320,0.000) -- (4.343,0.000) -- (4.365,0.000) -- (4.388,0.000) -- (4.410,0.000) -- (4.433,0.000) -- (4.455,0.000) -- (4.478,0.000) -- (4.500,0.000) -- (4.522,0.002) -- (4.545,0.007) -- (4.568,0.015) -- (4.590,0.025) -- (4.612,0.037) -- (4.635,0.050) -- (4.657,0.066) -- (4.680,0.082) -- (4.702,0.101) -- (4.725,0.120) -- (4.747,0.140) -- (4.770,0.162) -- (4.792,0.185) -- (4.815,0.209) -- (4.837,0.233) -- (4.860,0.259) -- (4.883,0.285) -- (4.905,0.312) -- (4.928,0.340) -- (4.950,0.368) -- (4.973,0.397) -- (4.995,0.426) -- (5.018,0.456) -- (5.040,0.487) -- (5.062,0.518) -- (5.085,0.549) -- (5.107,0.580) -- (5.130,0.612) -- (5.152,0.645) -- (5.175,0.677) -- (5.197,0.710) -- (5.220,0.742) -- (5.242,0.775) -- (5.265,0.809) -- (5.288,0.842) -- (5.310,0.875) -- (5.333,0.908) -- (5.355,0.942) -- (5.377,0.975) -- (5.400,1.008) -- (5.423,1.041) -- (5.445,1.074) -- (5.468,1.107) -- (5.490,1.140) -- (5.513,1.173) -- (5.535,1.205) -- (5.557,1.238) -- (5.580,1.270) -- (5.602,1.301) -- (5.625,1.333) -- (5.648,1.364) -- (5.670,1.395) -- (5.693,1.425) -- (5.715,1.456) -- (5.738,1.485) -- (5.760,1.515) -- (5.783,1.544) -- (5.805,1.572) -- (5.827,1.600) -- (5.850,1.628) -- (5.872,1.655) -- (5.895,1.682) -- (5.918,1.708) -- (5.940,1.734) -- (5.963,1.759) -- (5.985,1.783) -- (6.008,1.807) -- (6.030,1.831) -- (6.053,1.854) -- (6.075,1.876) -- (6.098,1.898) -- (6.120,1.919) -- (6.143,1.939) -- (6.165,1.959) -- (6.188,1.978) -- (6.210,1.996) -- (6.232,2.014) -- (6.255,2.031) -- (6.277,2.047) -- (6.300,2.063) -- (6.322,2.078) -- (6.345,2.092) -- (6.368,2.105) -- (6.390,2.118) -- (6.413,2.130) -- (6.435,2.141) -- (6.458,2.152) -- (6.480,2.162) -- (6.503,2.171) -- (6.525,2.179) -- (6.548,2.186) -- (6.570,2.193) -- (6.592,2.199) -- (6.615,2.204) -- (6.638,2.208) -- (6.660,2.212) -- (6.683,2.215) -- (6.705,2.216) -- (6.728,2.218) -- (6.750,2.218) -- (6.772,2.218) -- (6.795,2.216) -- (6.817,2.215) -- (6.840,2.212) -- (6.863,2.208) -- (6.885,2.204) -- (6.908,2.199) -- (6.930,2.193) -- (6.952,2.186) -- (6.975,2.179) -- (6.997,2.171) -- (7.020,2.162) -- (7.042,2.152) -- (7.065,2.141) -- (7.088,2.130) -- (7.110,2.118) -- (7.133,2.105) -- (7.155,2.092) -- (7.178,2.078) -- (7.200,2.063) -- (7.223,2.047) -- (7.245,2.031) -- (7.268,2.014) -- (7.290,1.996) -- (7.312,1.978) -- (7.335,1.959) -- (7.357,1.939) -- (7.380,1.919) -- (7.402,1.898) -- (7.425,1.876) -- (7.447,1.854) -- (7.470,1.831) -- (7.492,1.807) -- (7.515,1.783) -- (7.537,1.759) -- (7.560,1.734) -- (7.582,1.708) -- (7.605,1.682) -- (7.627,1.655) -- (7.650,1.628) -- (7.672,1.600) -- (7.695,1.572) -- (7.718,1.544) -- (7.740,1.515) -- (7.763,1.485) -- (7.785,1.456) -- (7.808,1.425) -- (7.830,1.395) -- (7.853,1.364) -- (7.875,1.333) -- (7.897,1.301) -- (7.920,1.270) -- (7.942,1.238) -- (7.965,1.205) -- (7.987,1.173) -- (8.010,1.140) -- (8.032,1.107) -- (8.055,1.074) -- (8.077,1.041) -- (8.100,1.008) -- (8.123,0.975) -- (8.145,0.942) -- (8.168,0.908) -- (8.190,0.875) -- (8.213,0.842) -- (8.235,0.809) -- (8.258,0.775) -- (8.280,0.742) -- (8.303,0.710) -- (8.325,0.677) -- (8.348,0.645) -- (8.370,0.612) -- (8.393,0.580) -- (8.415,0.549) -- (8.437,0.518) -- (8.460,0.487) -- (8.482,0.456) -- (8.505,0.426) -- (8.527,0.397) -- (8.550,0.368) -- (8.572,0.340) -- (8.595,0.312) -- (8.617,0.285) -- (8.640,0.259) -- (8.662,0.233) -- (8.685,0.209) -- (8.707,0.185) -- (8.730,0.162) -- (8.752,0.140) -- (8.775,0.120) -- (8.797,0.101) -- (8.820,0.082) -- (8.842,0.066) -- (8.865,0.050) -- (8.887,0.037) -- (8.910,0.025) -- (8.933,0.015) -- (8.955,0.007) -- (8.978,0.002) -- (9.000,0.000);
+\end{scope}
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$0$};
+\draw (4.500,0.000) -- +(0,0.1); \node[below] at (4.500,0.000) {$\pi$};
+\draw (9.000,0.000) -- +(0,0.1); \node[below] at (9.000,0.000) {$2\pi$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,1.600) -- +(0.1,0); \node[left] at (0.000,1.600) {$0.5$};
+\draw (0.000,3.200) -- +(0.1,0); \node[left] at (0.000,3.200) {$1$};
+\node[below] at (4.50,-0.5) {momentum $k$};
+\node[rotate=90] at (-0.90,1.60) {pump};
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,3.20);
+\begin{scope}\clip (0,0) rectangle (9.00,3.20);
+\draw[thick] (0.000,0.000) -- (0.023,0.000) -- (0.045,0.000) -- (0.067,0.000) -- (0.090,0.000) -- (0.113,0.000) -- (0.135,0.000) -- (0.157,0.000) -- (0.180,0.000) -- (0.202,0.000) -- (0.225,0.000) -- (0.248,0.000) -- (0.270,0.000) -- (0.292,0.000) -- (0.315,0.000) -- (0.338,0.000) -- (0.360,0.000) -- (0.382,0.000) -- (0.405,0.000) -- (0.428,0.000) -- (0.450,0.000) -- (0.472,0.000) -- (0.495,0.000) -- (0.517,0.000) -- (0.540,0.000) -- (0.562,0.000) -- (0.585,0.000) -- (0.608,0.000) -- (0.630,0.000) -- (0.653,0.000) -- (0.675,0.000) -- (0.697,0.001) -- (0.720,0.001) -- (0.743,0.001) -- (0.765,0.001) -- (0.787,0.001) -- (0.810,0.001) -- (0.833,0.001) -- (0.855,0.001) -- (0.877,0.001) -- (0.900,0.001) -- (0.923,0.001) -- (0.945,0.001) -- (0.968,0.001) -- (0.990,0.001) -- (1.012,0.002) -- (1.035,0.002) -- (1.058,0.002) -- (1.080,0.002) -- (1.102,0.002) -- (1.125,0.002) -- (1.148,0.003) -- (1.170,0.003) -- (1.192,0.003) -- (1.215,0.003) -- (1.238,0.003) -- (1.260,0.004) -- (1.282,0.004) -- (1.305,0.004) -- (1.327,0.004) -- (1.350,0.005) -- (1.373,0.005) -- (1.395,0.005) -- (1.417,0.006) -- (1.440,0.006) -- (1.463,0.007) -- (1.485,0.007) -- (1.507,0.008) -- (1.530,0.008) -- (1.552,0.009) -- (1.575,0.009) -- (1.597,0.010) -- (1.620,0.011) -- (1.643,0.011) -- (1.665,0.012) -- (1.688,0.013) -- (1.710,0.014) -- (1.732,0.015) -- (1.755,0.015) -- (1.778,0.016) -- (1.800,0.017) -- (1.823,0.019) -- (1.845,0.020) -- (1.868,0.021) -- (1.890,0.022) -- (1.912,0.024) -- (1.935,0.025) -- (1.958,0.026) -- (1.980,0.028) -- (2.002,0.030) -- (2.025,0.031) -- (2.047,0.033) -- (2.070,0.035) -- (2.093,0.037) -- (2.115,0.039) -- (2.138,0.041) -- (2.160,0.044) -- (2.183,0.046) -- (2.205,0.049) -- (2.228,0.051) -- (2.250,0.054) -- (2.272,0.057) -- (2.295,0.060) -- (2.317,0.063) -- (2.340,0.067) -- (2.363,0.070) -- (2.385,0.074) -- (2.408,0.078) -- (2.430,0.082) -- (2.453,0.086) -- (2.475,0.090) -- (2.498,0.094) -- (2.520,0.099) -- (2.543,0.104) -- (2.565,0.109) -- (2.588,0.114) -- (2.610,0.120) -- (2.632,0.125) -- (2.655,0.131) -- (2.677,0.137) -- (2.700,0.143) -- (2.723,0.150) -- (2.745,0.157) -- (2.768,0.164) -- (2.790,0.171) -- (2.812,0.179) -- (2.835,0.186) -- (2.857,0.194) -- (2.880,0.203) -- (2.902,0.211) -- (2.925,0.220) -- (2.948,0.229) -- (2.970,0.239) -- (2.993,0.248) -- (3.015,0.258) -- (3.037,0.269) -- (3.060,0.279) -- (3.083,0.290) -- (3.105,0.301) -- (3.127,0.313) -- (3.150,0.325) -- (3.173,0.337) -- (3.195,0.350) -- (3.217,0.363) -- (3.240,0.376) -- (3.262,0.389) -- (3.285,0.403) -- (3.308,0.417) -- (3.330,0.432) -- (3.353,0.447) -- (3.375,0.462) -- (3.397,0.478) -- (3.420,0.494) -- (3.442,0.510) -- (3.465,0.527) -- (3.488,0.544) -- (3.510,0.561) -- (3.533,0.579) -- (3.555,0.597) -- (3.577,0.615) -- (3.600,0.634) -- (3.623,0.653) -- (3.645,0.672) -- (3.667,0.692) -- (3.690,0.712) -- (3.713,0.732) -- (3.735,0.753) -- (3.757,0.774) -- (3.780,0.796) -- (3.803,0.817) -- (3.825,0.839) -- (3.848,0.861) -- (3.870,0.884) -- (3.893,0.907) -- (3.915,0.930) -- (3.938,0.953) -- (3.960,0.977) -- (3.982,1.001) -- (4.005,1.025) -- (4.027,1.050) -- (4.050,1.074) -- (4.072,1.099) -- (4.095,1.124) -- (4.117,1.149) -- (4.140,1.175) -- (4.162,1.201) -- (4.185,1.226) -- (4.208,1.252) -- (4.230,1.279) -- (4.252,1.305) -- (4.275,1.331) -- (4.298,1.358) -- (4.320,1.384) -- (4.343,1.411) -- (4.365,1.438) -- (4.388,1.465) -- (4.410,1.492) -- (4.433,1.519) -- (4.455,1.546) -- (4.478,1.573) -- (4.500,1.600) -- (4.523,1.627) -- (4.545,1.654) -- (4.567,1.681) -- (4.590,1.708) -- (4.613,1.735) -- (4.635,1.762) -- (4.657,1.789) -- (4.680,1.816) -- (4.702,1.842) -- (4.725,1.869) -- (4.747,1.895) -- (4.770,1.921) -- (4.792,1.948) -- (4.815,1.974) -- (4.837,1.999) -- (4.860,2.025) -- (4.883,2.051) -- (4.905,2.076) -- (4.928,2.101) -- (4.950,2.126) -- (4.973,2.150) -- (4.995,2.175) -- (5.018,2.199) -- (5.040,2.223) -- (5.062,2.247) -- (5.085,2.270) -- (5.107,2.293) -- (5.130,2.316) -- (5.152,2.339) -- (5.175,2.361) -- (5.197,2.383) -- (5.220,2.404) -- (5.242,2.426) -- (5.265,2.447) -- (5.288,2.468) -- (5.310,2.488) -- (5.333,2.508) -- (5.355,2.528) -- (5.378,2.547) -- (5.400,2.566) -- (5.423,2.585) -- (5.445,2.603) -- (5.468,2.621) -- (5.490,2.639) -- (5.512,2.656) -- (5.535,2.673) -- (5.558,2.690) -- (5.580,2.706) -- (5.602,2.722) -- (5.625,2.738) -- (5.648,2.753) -- (5.670,2.768) -- (5.692,2.783) -- (5.715,2.797) -- (5.738,2.811) -- (5.760,2.824) -- (5.782,2.837) -- (5.805,2.850) -- (5.827,2.863) -- (5.850,2.875) -- (5.872,2.887) -- (5.895,2.899) -- (5.917,2.910) -- (5.940,2.921) -- (5.962,2.931) -- (5.985,2.942) -- (6.008,2.952) -- (6.030,2.961) -- (6.053,2.971) -- (6.075,2.980) -- (6.098,2.989) -- (6.120,2.997) -- (6.143,3.006) -- (6.165,3.014) -- (6.188,3.021) -- (6.210,3.029) -- (6.232,3.036) -- (6.255,3.043) -- (6.277,3.050) -- (6.300,3.057) -- (6.322,3.063) -- (6.345,3.069) -- (6.367,3.075) -- (6.390,3.080) -- (6.413,3.086) -- (6.435,3.091) -- (6.457,3.096) -- (6.480,3.101) -- (6.503,3.106) -- (6.525,3.110) -- (6.548,3.114) -- (6.570,3.118) -- (6.592,3.122) -- (6.615,3.126) -- (6.637,3.130) -- (6.660,3.133) -- (6.683,3.137) -- (6.705,3.140) -- (6.728,3.143) -- (6.750,3.146) -- (6.772,3.149) -- (6.795,3.151) -- (6.817,3.154) -- (6.840,3.156) -- (6.863,3.159) -- (6.885,3.161) -- (6.908,3.163) -- (6.930,3.165) -- (6.952,3.167) -- (6.975,3.169) -- (6.997,3.170) -- (7.020,3.172) -- (7.043,3.174) -- (7.065,3.175) -- (7.087,3.176) -- (7.110,3.178) -- (7.133,3.179) -- (7.155,3.180) -- (7.178,3.181) -- (7.200,3.183) -- (7.223,3.184) -- (7.245,3.185) -- (7.268,3.185) -- (7.290,3.186) -- (7.312,3.187) -- (7.335,3.188) -- (7.357,3.189) -- (7.380,3.189) -- (7.402,3.190) -- (7.425,3.191) -- (7.447,3.191) -- (7.470,3.192) -- (7.492,3.192) -- (7.515,3.193) -- (7.538,3.193) -- (7.560,3.194) -- (7.582,3.194) -- (7.605,3.195) -- (7.628,3.195) -- (7.650,3.195) -- (7.673,3.196) -- (7.695,3.196) -- (7.717,3.196) -- (7.740,3.196) -- (7.762,3.197) -- (7.785,3.197) -- (7.808,3.197) -- (7.830,3.197) -- (7.853,3.197) -- (7.875,3.198) -- (7.897,3.198) -- (7.920,3.198) -- (7.942,3.198) -- (7.965,3.198) -- (7.988,3.198) -- (8.010,3.199) -- (8.033,3.199) -- (8.055,3.199) -- (8.078,3.199) -- (8.100,3.199) -- (8.123,3.199) -- (8.145,3.199) -- (8.168,3.199) -- (8.190,3.199) -- (8.213,3.199) -- (8.235,3.199) -- (8.258,3.199) -- (8.280,3.199) -- (8.303,3.199) -- (8.325,3.200) -- (8.348,3.200) -- (8.370,3.200) -- (8.393,3.200) -- (8.415,3.200) -- (8.438,3.200) -- (8.460,3.200) -- (8.482,3.200) -- (8.505,3.200) -- (8.527,3.200) -- (8.550,3.200) -- (8.572,3.200) -- (8.595,3.200) -- (8.617,3.200) -- (8.640,3.200) -- (8.662,3.200) -- (8.685,3.200) -- (8.707,3.200) -- (8.730,3.200) -- (8.752,3.200) -- (8.775,3.200) -- (8.797,3.200) -- (8.820,3.200) -- (8.842,3.200) -- (8.865,3.200) -- (8.887,3.200) -- (8.910,3.200) -- (8.933,3.200) -- (8.955,3.200) -- (8.978,3.200) -- (9.000,3.200);
+\end{scope}
+\begin{scope}\clip (0,0) rectangle (9.00,3.20);
+\draw[thick,dashed] (0.000,0.000) -- (0.023,0.000) -- (0.045,0.001) -- (0.067,0.001) -- (0.090,0.001) -- (0.113,0.001) -- (0.135,0.001) -- (0.157,0.001) -- (0.180,0.001) -- (0.202,0.001) -- (0.225,0.001) -- (0.248,0.001) -- (0.270,0.001) -- (0.292,0.001) -- (0.315,0.001) -- (0.338,0.002) -- (0.360,0.002) -- (0.382,0.002) -- (0.405,0.002) -- (0.428,0.002) -- (0.450,0.002) -- (0.472,0.002) -- (0.495,0.003) -- (0.517,0.003) -- (0.540,0.003) -- (0.562,0.003) -- (0.585,0.004) -- (0.608,0.004) -- (0.630,0.004) -- (0.653,0.005) -- (0.675,0.005) -- (0.697,0.005) -- (0.720,0.006) -- (0.743,0.006) -- (0.765,0.006) -- (0.787,0.007) -- (0.810,0.007) -- (0.833,0.008) -- (0.855,0.009) -- (0.877,0.009) -- (0.900,0.010) -- (0.923,0.011) -- (0.945,0.011) -- (0.968,0.012) -- (0.990,0.013) -- (1.012,0.014) -- (1.035,0.015) -- (1.058,0.016) -- (1.080,0.017) -- (1.102,0.018) -- (1.125,0.019) -- (1.148,0.021) -- (1.170,0.022) -- (1.192,0.023) -- (1.215,0.025) -- (1.238,0.026) -- (1.260,0.028) -- (1.282,0.030) -- (1.305,0.032) -- (1.327,0.034) -- (1.350,0.036) -- (1.373,0.038) -- (1.395,0.040) -- (1.417,0.043) -- (1.440,0.045) -- (1.463,0.048) -- (1.485,0.051) -- (1.507,0.054) -- (1.530,0.057) -- (1.552,0.060) -- (1.575,0.064) -- (1.597,0.067) -- (1.620,0.071) -- (1.643,0.075) -- (1.665,0.079) -- (1.688,0.084) -- (1.710,0.088) -- (1.732,0.093) -- (1.755,0.098) -- (1.778,0.103) -- (1.800,0.108) -- (1.823,0.114) -- (1.845,0.120) -- (1.868,0.126) -- (1.890,0.132) -- (1.912,0.139) -- (1.935,0.146) -- (1.958,0.153) -- (1.980,0.161) -- (2.002,0.168) -- (2.025,0.176) -- (2.047,0.185) -- (2.070,0.193) -- (2.093,0.202) -- (2.115,0.212) -- (2.138,0.221) -- (2.160,0.231) -- (2.183,0.242) -- (2.205,0.252) -- (2.228,0.264) -- (2.250,0.275) -- (2.272,0.287) -- (2.295,0.299) -- (2.317,0.311) -- (2.340,0.324) -- (2.363,0.338) -- (2.385,0.351) -- (2.408,0.365) -- (2.430,0.380) -- (2.453,0.395) -- (2.475,0.410) -- (2.498,0.426) -- (2.520,0.442) -- (2.543,0.458) -- (2.565,0.475) -- (2.588,0.493) -- (2.610,0.511) -- (2.632,0.529) -- (2.655,0.547) -- (2.677,0.566) -- (2.700,0.586) -- (2.723,0.606) -- (2.745,0.626) -- (2.768,0.646) -- (2.790,0.667) -- (2.812,0.689) -- (2.835,0.711) -- (2.857,0.733) -- (2.880,0.755) -- (2.902,0.778) -- (2.925,0.802) -- (2.948,0.825) -- (2.970,0.849) -- (2.993,0.873) -- (3.015,0.898) -- (3.037,0.923) -- (3.060,0.948) -- (3.083,0.973) -- (3.105,0.999) -- (3.127,1.025) -- (3.150,1.051) -- (3.173,1.077) -- (3.195,1.104) -- (3.217,1.131) -- (3.240,1.158) -- (3.262,1.185) -- (3.285,1.212) -- (3.308,1.239) -- (3.330,1.266) -- (3.353,1.294) -- (3.375,1.321) -- (3.397,1.349) -- (3.420,1.376) -- (3.442,1.404) -- (3.465,1.431) -- (3.488,1.458) -- (3.510,1.485) -- (3.533,1.513) -- (3.555,1.539) -- (3.577,1.566) -- (3.600,1.593) -- (3.623,1.619) -- (3.645,1.645) -- (3.667,1.671) -- (3.690,1.696) -- (3.713,1.721) -- (3.735,1.746) -- (3.757,1.771) -- (3.780,1.795) -- (3.803,1.818) -- (3.825,1.841) -- (3.848,1.864) -- (3.870,1.886) -- (3.893,1.908) -- (3.915,1.929) -- (3.938,1.949) -- (3.960,1.969) -- (3.982,1.988) -- (4.005,2.007) -- (4.027,2.025) -- (4.050,2.042) -- (4.072,2.059) -- (4.095,2.074) -- (4.117,2.089) -- (4.140,2.104) -- (4.162,2.117) -- (4.185,2.130) -- (4.208,2.142) -- (4.230,2.153) -- (4.252,2.163) -- (4.275,2.173) -- (4.298,2.181) -- (4.320,2.189) -- (4.343,2.196) -- (4.365,2.202) -- (4.388,2.207) -- (4.410,2.211) -- (4.433,2.214) -- (4.455,2.216) -- (4.478,2.218) -- (4.500,2.218) -- (4.523,2.218) -- (4.545,2.216) -- (4.567,2.214) -- (4.590,2.211) -- (4.613,2.207) -- (4.635,2.202) -- (4.657,2.196) -- (4.680,2.189) -- (4.702,2.181) -- (4.725,2.173) -- (4.747,2.163) -- (4.770,2.153) -- (4.792,2.142) -- (4.815,2.130) -- (4.837,2.117) -- (4.860,2.104) -- (4.883,2.089) -- (4.905,2.074) -- (4.928,2.059) -- (4.950,2.042) -- (4.973,2.025) -- (4.995,2.007) -- (5.018,1.988) -- (5.040,1.969) -- (5.062,1.949) -- (5.085,1.929) -- (5.107,1.908) -- (5.130,1.886) -- (5.152,1.864) -- (5.175,1.841) -- (5.197,1.818) -- (5.220,1.795) -- (5.242,1.771) -- (5.265,1.746) -- (5.288,1.721) -- (5.310,1.696) -- (5.333,1.671) -- (5.355,1.645) -- (5.378,1.619) -- (5.400,1.593) -- (5.423,1.566) -- (5.445,1.539) -- (5.468,1.513) -- (5.490,1.485) -- (5.512,1.458) -- (5.535,1.431) -- (5.558,1.404) -- (5.580,1.376) -- (5.602,1.349) -- (5.625,1.321) -- (5.648,1.294) -- (5.670,1.266) -- (5.692,1.239) -- (5.715,1.212) -- (5.738,1.185) -- (5.760,1.158) -- (5.782,1.131) -- (5.805,1.104) -- (5.827,1.077) -- (5.850,1.051) -- (5.872,1.025) -- (5.895,0.999) -- (5.917,0.973) -- (5.940,0.948) -- (5.962,0.923) -- (5.985,0.898) -- (6.008,0.873) -- (6.030,0.849) -- (6.053,0.825) -- (6.075,0.802) -- (6.098,0.778) -- (6.120,0.755) -- (6.143,0.733) -- (6.165,0.711) -- (6.188,0.689) -- (6.210,0.667) -- (6.232,0.646) -- (6.255,0.626) -- (6.277,0.606) -- (6.300,0.586) -- (6.322,0.566) -- (6.345,0.547) -- (6.367,0.529) -- (6.390,0.511) -- (6.413,0.493) -- (6.435,0.475) -- (6.457,0.458) -- (6.480,0.442) -- (6.503,0.426) -- (6.525,0.410) -- (6.548,0.395) -- (6.570,0.380) -- (6.592,0.365) -- (6.615,0.351) -- (6.637,0.338) -- (6.660,0.324) -- (6.683,0.311) -- (6.705,0.299) -- (6.728,0.287) -- (6.750,0.275) -- (6.772,0.264) -- (6.795,0.252) -- (6.817,0.242) -- (6.840,0.231) -- (6.863,0.221) -- (6.885,0.212) -- (6.908,0.202) -- (6.930,0.193) -- (6.952,0.185) -- (6.975,0.176) -- (6.997,0.168) -- (7.020,0.161) -- (7.043,0.153) -- (7.065,0.146) -- (7.087,0.139) -- (7.110,0.132) -- (7.133,0.126) -- (7.155,0.120) -- (7.178,0.114) -- (7.200,0.108) -- (7.223,0.103) -- (7.245,0.098) -- (7.268,0.093) -- (7.290,0.088) -- (7.312,0.084) -- (7.335,0.079) -- (7.357,0.075) -- (7.380,0.071) -- (7.402,0.067) -- (7.425,0.064) -- (7.447,0.060) -- (7.470,0.057) -- (7.492,0.054) -- (7.515,0.051) -- (7.538,0.048) -- (7.560,0.045) -- (7.582,0.043) -- (7.605,0.040) -- (7.628,0.038) -- (7.650,0.036) -- (7.673,0.034) -- (7.695,0.032) -- (7.717,0.030) -- (7.740,0.028) -- (7.762,0.026) -- (7.785,0.025) -- (7.808,0.023) -- (7.830,0.022) -- (7.853,0.021) -- (7.875,0.019) -- (7.897,0.018) -- (7.920,0.017) -- (7.942,0.016) -- (7.965,0.015) -- (7.988,0.014) -- (8.010,0.013) -- (8.033,0.012) -- (8.055,0.011) -- (8.078,0.011) -- (8.100,0.010) -- (8.123,0.009) -- (8.145,0.009) -- (8.168,0.008) -- (8.190,0.007) -- (8.213,0.007) -- (8.235,0.006) -- (8.258,0.006) -- (8.280,0.006) -- (8.303,0.005) -- (8.325,0.005) -- (8.348,0.005) -- (8.370,0.004) -- (8.393,0.004) -- (8.415,0.004) -- (8.438,0.003) -- (8.460,0.003) -- (8.482,0.003) -- (8.505,0.003) -- (8.527,0.002) -- (8.550,0.002) -- (8.572,0.002) -- (8.595,0.002) -- (8.617,0.002) -- (8.640,0.002) -- (8.662,0.002) -- (8.685,0.001) -- (8.707,0.001) -- (8.730,0.001) -- (8.752,0.001) -- (8.775,0.001) -- (8.797,0.001) -- (8.820,0.001) -- (8.842,0.001) -- (8.865,0.001) -- (8.887,0.001) -- (8.910,0.001) -- (8.933,0.001) -- (8.955,0.001) -- (8.978,0.000) -- (9.000,0.000);
+\end{scope}
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$-3$};
+\draw (1.500,0.000) -- +(0,0.1); \node[below] at (1.500,0.000) {$-2$};
+\draw (3.000,0.000) -- +(0,0.1); \node[below] at (3.000,0.000) {$-1$};
+\draw (4.500,0.000) -- +(0,0.1); \node[below] at (4.500,0.000) {$0$};
+\draw (6.000,0.000) -- +(0,0.1); \node[below] at (6.000,0.000) {$1$};
+\draw (7.500,0.000) -- +(0,0.1); \node[below] at (7.500,0.000) {$2$};
+\draw (9.000,0.000) -- +(0,0.1); \node[below] at (9.000,0.000) {$3$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,1.600) -- +(0.1,0); \node[left] at (0.000,1.600) {$0.5$};
+\draw (0.000,3.200) -- +(0.1,0); \node[left] at (0.000,3.200) {$1$};
+\node[below] at (4.50,-0.5) {momentum $k$ (magnetic length $1$)};
+\node[rotate=90] at (-0.90,1.60) {Landau level};
+\end{tikzpicture}
+\caption{The occupation $\nu(k)$ of the level that crosses the cut (solid) and its entropy $s(\nu(k))$ (dashed), for the extremal model (top) and for the lowest Landau level (bottom), where $\nu(k)=\frac12\operatorname{erfc}(-k)$. The entropy per unit length is the integral of the dashed curve over a period (top) or over the line (bottom), divided by $2\pi$.}\label{fig:occ}
+\end{figure}
+
+The extremal model is a pump that first rotates the occupied state inside a cell and then across the cut, always at full speed (Figure~\ref{fig:occ}, top). If the two orbitals of a cell sit at the same point, the Berry curvature is zero in the first half of the cycle and proportional to $\sin2a$ in the second.
+
+\section{Models}\label{sec:num}
+
+We compare the bound with five families. In the lattice models with translation invariance the entropy was computed on rings of $48$ to $64$ cells across the cut and at $160$ to $240$ momenta along it, and it was divided by the number of cuts, which is two. Figure~\ref{fig:all} collects the results.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (10.00,6.00);
+\begin{scope}\clip (0,0) rectangle (10.00,6.00);
+\draw[thick] (0.000,0.000) -- (10.000,2.781);
+\end{scope}
+\draw[fill=white] (0.833,5.842) circle (0.075);
+\draw[fill=white] (1.667,5.661) circle (0.075);
+\draw[fill=white] (2.500,5.488) circle (0.075);
+\draw[fill=white] (3.333,5.321) circle (0.075);
+\draw[fill=white] (4.167,5.159) circle (0.075);
+\draw[fill=white] (5.000,5.000) circle (0.075);
+\draw[fill=white] (5.833,4.843) circle (0.075);
+\draw[fill=white] (6.667,4.688) circle (0.075);
+\draw[fill=white] (7.500,4.533) circle (0.075);
+\draw[fill=white] (8.333,4.378) circle (0.075);
+\draw[fill=white] (7.500,4.223) circle (0.075);
+\draw[fill=white] (6.667,4.068) circle (0.075);
+\draw[fill=white] (5.833,3.912) circle (0.075);
+\draw[fill=white] (5.000,3.757) circle (0.075);
+\draw[fill=white] (4.167,3.601) circle (0.075);
+\draw[fill=white] (3.333,3.446) circle (0.075);
+\draw[fill=white] (2.500,3.290) circle (0.075);
+\draw[fill=white] (1.667,3.135) circle (0.075);
+\draw[fill=white] (0.833,2.980) circle (0.075);
+\draw[fill=white] (0.417,2.901) circle (0.075);
+\draw[fill=white] (2.890,3.189) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.926,2.126) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.348,1.488) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (0.963,1.063) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (0.674,0.744) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (0.482,0.532) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (0.337,0.372) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (0.241,0.266) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.406,3.128) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (4.814,2.753) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.412,2.491) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.522,2.300) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.377,2.151) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.140,2.029) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=black] (7.611,4.385) circle (0.075);
+\draw[fill=black] (6.630,4.401) circle (0.075);
+\draw[fill=black] (5.639,4.419) circle (0.075);
+\draw[fill=black] (4.551,4.429) circle (0.075);
+\draw[fill=black] (3.010,4.450) circle (0.075);
+\draw[fill=black] (2.164,4.508) circle (0.075);
+\draw[fill=black] (5.893,2.440) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$0$};
+\draw (2.083,0.000) -- +(0,0.1); \node[below] at (2.083,0.000) {$0.5$};
+\draw (4.167,0.000) -- +(0,0.1); \node[below] at (4.167,0.000) {$1$};
+\draw (6.250,0.000) -- +(0,0.1); \node[below] at (6.250,0.000) {$1.5$};
+\draw (8.333,0.000) -- +(0,0.1); \node[below] at (8.333,0.000) {$2$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,1.200) -- +(0.1,0); \node[left] at (0.000,1.200) {$0.1$};
+\draw (0.000,2.400) -- +(0.1,0); \node[left] at (0.000,2.400) {$0.2$};
+\draw (0.000,3.600) -- +(0.1,0); \node[left] at (0.000,3.600) {$0.3$};
+\draw (0.000,4.800) -- +(0.1,0); \node[left] at (0.000,4.800) {$0.4$};
+\draw (0.000,6.000) -- +(0.1,0); \node[left] at (0.000,6.000) {$0.5$};
+\node[below] at (5.00,-0.5) {$1/M$};
+\node[rotate=90] at (-1.05,3.00) {entropy per unit length};
+\end{tikzpicture}
+\caption{Entropy per unit length against $1/M$ for models with $|C|=1$. Circles: Qi, Wu and Zhang. Triangles: Budich, Eisert and Bergholtz. Squares: Hofstadter model with flux $1/3$ to $1/8$. Filled circles: Qi, Wu and Zhang with disorder. Filled square: lowest Landau level with $\ell=1$. Line: the bound~\eqref{eq:S}. No model with $|C|=1$ can lie below it.}\label{fig:all}
+\end{figure}
+
+\subsection*{The lowest Landau level}
+This is a model in the continuum, and the proof in Section~\ref{sec:angles} applies to it without change. Let the magnetic length be $\ell=1$.\phantomsection\label{def:ell} For the momentum $k$ along the cut there is one state, a Gaussian of variance $1/2$ centred at $k$. So $M=1/\sqrt2$, and the level is $\frac12\operatorname{erfc}(-k)$ (Figure~\ref{fig:occ}, bottom). The entropy per unit length is $0.2033$~\cite{RS09}, against the bound $0.1366$, a ratio of $1.488$. The number variance is $(2\pi)^{-3/2}=0.0635$ against $0.0442$. At $\lambda=1/2$ the density of levels is $\sqrt{\pi/2}=1.253$ times the bound~\eqref{eq:arcsine}.
+
+\subsection*{The model of Qi, Wu and Zhang}
+This is the Hamiltonian
+\begin{equation}\label{eq:qwz}
+H(k_x,k_y)=\sin k_x\,\sigma_x+\sin k_y\,\sigma_y+(m+\cos k_x+\cos k_y)\,\sigma_z ,
+\end{equation}
+with the Pauli matrices and the mass $m$~\cite{QWZ06}. It has $|C|=1$ for $0<|m|<2$. Figure~\ref{fig:scan} shows the entropy for $-2<m<0$ together with the bound. At $m=-1$ the entropy is $0.3649$ and $M=1/2$, and the ratio to the bound takes its smallest value, $1.89$. The bound falls to zero at both ends of the phase, where the gap closes and $M$ grows without limit, while the entropy stays finite. Figure~\ref{fig:dens} resolves the levels by angle. At $m=-1$ the density reaches the bound at $\lambda=1/2$: there the level moves at the full speed $M$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,5.00);
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick] (0.000,0.000) -- (0.225,0.088) -- (0.450,0.176) -- (0.900,0.351) -- (1.350,0.527) -- (1.800,0.702) -- (2.250,0.878) -- (2.700,1.054) -- (3.150,1.229) -- (3.600,1.405) -- (4.050,1.580) -- (4.500,1.756) -- (4.950,1.580) -- (5.400,1.405) -- (5.850,1.229) -- (6.300,1.054) -- (6.750,0.878) -- (7.200,0.702) -- (7.650,0.527) -- (8.100,0.351) -- (8.550,0.176) -- (9.000,0.000);
+\end{scope}
+\draw[fill=white] (0.225,2.198) circle (0.075);
+\draw[fill=white] (0.450,2.257) circle (0.075);
+\draw[fill=white] (0.900,2.375) circle (0.075);
+\draw[fill=white] (1.350,2.492) circle (0.075);
+\draw[fill=white] (1.800,2.610) circle (0.075);
+\draw[fill=white] (2.250,2.728) circle (0.075);
+\draw[fill=white] (2.700,2.846) circle (0.075);
+\draw[fill=white] (3.150,2.964) circle (0.075);
+\draw[fill=white] (3.600,3.082) circle (0.075);
+\draw[fill=white] (4.050,3.199) circle (0.075);
+\draw[fill=white] (4.500,3.317) circle (0.075);
+\draw[fill=white] (4.950,3.434) circle (0.075);
+\draw[fill=white] (5.400,3.551) circle (0.075);
+\draw[fill=white] (5.850,3.669) circle (0.075);
+\draw[fill=white] (6.300,3.788) circle (0.075);
+\draw[fill=white] (6.750,3.908) circle (0.075);
+\draw[fill=white] (7.200,4.031) circle (0.075);
+\draw[fill=white] (7.650,4.157) circle (0.075);
+\draw[fill=white] (8.100,4.289) circle (0.075);
+\draw[fill=white] (8.550,4.426) circle (0.075);
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$-2$};
+\draw (2.250,0.000) -- +(0,0.1); \node[below] at (2.250,0.000) {$-1.5$};
+\draw (4.500,0.000) -- +(0,0.1); \node[below] at (4.500,0.000) {$-1$};
+\draw (6.750,0.000) -- +(0,0.1); \node[below] at (6.750,0.000) {$-0.5$};
+\draw (9.000,0.000) -- +(0,0.1); \node[below] at (9.000,0.000) {$0$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,0.909) -- +(0.1,0); \node[left] at (0.000,0.909) {$0.1$};
+\draw (0.000,1.818) -- +(0.1,0); \node[left] at (0.000,1.818) {$0.2$};
+\draw (0.000,2.727) -- +(0.1,0); \node[left] at (0.000,2.727) {$0.3$};
+\draw (0.000,3.636) -- +(0.1,0); \node[left] at (0.000,3.636) {$0.4$};
+\draw (0.000,4.545) -- +(0.1,0); \node[left] at (0.000,4.545) {$0.5$};
+\node[below] at (4.50,-0.5) {mass $m$};
+\node[rotate=90] at (-1.05,2.50) {entropy per unit length};
+\end{tikzpicture}
+\caption{Entropy per unit length of the model~\eqref{eq:qwz} against the mass (circles), and the bound $0.0966/M$ (line).}\label{fig:scan}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,5.40);
+\begin{scope}\clip (0,0) rectangle (9.00,5.40);
+\draw[thick] (0.000,0.643) -- (9.000,0.643);
+\end{scope}
+\draw[fill=white] (1.250,2.925) circle (0.075);
+\draw[fill=white] (1.750,2.089) circle (0.075);
+\draw[fill=white] (2.250,1.511) circle (0.075);
+\draw[fill=white] (2.750,1.093) circle (0.075);
+\draw[fill=white] (3.250,0.836) circle (0.075);
+\draw[fill=white] (3.750,0.739) circle (0.075);
+\draw[fill=white] (4.250,0.643) circle (0.075);
+\draw[fill=white] (4.750,0.643) circle (0.075);
+\draw[fill=white] (5.250,0.739) circle (0.075);
+\draw[fill=white] (5.750,0.836) circle (0.075);
+\draw[fill=white] (6.250,1.093) circle (0.075);
+\draw[fill=white] (6.750,1.511) circle (0.075);
+\draw[fill=white] (7.250,2.089) circle (0.075);
+\draw[fill=white] (7.750,2.925) circle (0.075);
+\draw[fill=white] (1.250,5.143) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.750,3.021) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.250,2.057) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.750,1.543) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.250,1.221) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.750,1.157) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.250,1.029) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.750,1.029) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.250,1.157) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.750,1.221) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.250,1.543) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.750,2.057) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.250,3.021) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.750,5.143) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.250,1.400) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (1.750,1.136) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (2.250,0.993) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (2.750,0.907) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (3.250,0.854) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (3.750,0.823) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (4.250,0.808) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (4.750,0.808) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.250,0.823) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.750,0.854) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (6.250,0.907) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (6.750,0.993) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (7.250,1.136) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (7.750,1.400) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$0$};
+\draw (4.500,0.000) -- +(0,0.1); \node[below] at (4.500,0.000) {$\pi/4$};
+\draw (9.000,0.000) -- +(0,0.1); \node[below] at (9.000,0.000) {$\pi/2$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,0.643) -- +(0.1,0); \node[left] at (0.000,0.643) {$1$};
+\draw (0.000,1.286) -- +(0.1,0); \node[left] at (0.000,1.286) {$2$};
+\draw (0.000,2.571) -- +(0.1,0); \node[left] at (0.000,2.571) {$4$};
+\draw (0.000,3.857) -- +(0.1,0); \node[left] at (0.000,3.857) {$6$};
+\draw (0.000,5.143) -- +(0.1,0); \node[left] at (0.000,5.143) {$8$};
+\node[below] at (4.50,-0.5) {angle $a$};
+\node[rotate=90] at (-0.80,2.70) {density / bound};
+\end{tikzpicture}
+\caption{Density of levels per unit length and unit angle, divided by the bound $|C|/(2\pi M)$. Circles and triangles: the model~\eqref{eq:qwz} at mass $-1$ and $-1.5$. Squares: lowest Landau level. Theorem~\ref{thm:main} says that no point lies below the line at $1$. The two bins at each end, which also contain the levels close to $0$ and $1$, are left out.}\label{fig:dens}
+\end{figure}
+
+\subsection*{Models with small entropy}
+Budich, Eisert and Bergholtz~\cite{BEB14} replace $\sin k_y$ and $\cos k_y$ in a two-band model by functions that vary only for $|k_y|<\mu$. We used their Hamiltonian\phantomsection\label{def:mu}
+\begin{equation}\label{eq:beb}
+\begin{aligned}
+H(k_x,k_y)={}&s_\mu(k_y)\,\sigma_x+\tfrac12(1+c_\mu(k_y))\sin k_x\,\sigma_y\\
+&+\bigl(1-c_\mu(k_y)-\tfrac12(1+c_\mu(k_y))\cos k_x\bigr)\sigma_z
+\end{aligned}
+\end{equation}
+with $c_\mu=\cos\gamma$, $s_\mu=\sin\gamma$ and an angle $\gamma(k_y)$ that is odd, equal to $\pi$ for $k_y\ge\mu$ and a polynomial of degree five in $k_y/\mu$ in between, with two continuous derivatives. The gap stays at $1.79$ for every $\mu$. The entropy per unit length is $0.0886\,\mu$ and tends to zero with $\mu$, as they found, while $M=4.33/\mu$. The product of the two does not depend on $\mu$ and is $3.97$ times the bound (Figure~\ref{fig:beb}). By Corollary~\ref{cor:entropy} the speed $v$ of any Hamiltonian for this state must grow like $1/\mu$ if its gap is kept.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,5.00);
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick] (0.000,0.000) -- (0.703,0.093) -- (0.984,0.130) -- (1.406,0.186) -- (1.969,0.260) -- (2.812,0.372) -- (3.937,0.521) -- (5.625,0.744) -- (8.438,1.116) -- (9.000,1.191);
+\end{scope}
+\draw[fill=white] (0.703,0.369) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (0.984,0.517) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.406,0.738) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.969,1.034) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.812,1.476) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.937,2.067) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.625,2.953) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (8.438,4.429) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$0$};
+\draw (2.812,0.000) -- +(0,0.1); \node[below] at (2.812,0.000) {$1$};
+\draw (5.625,0.000) -- +(0,0.1); \node[below] at (5.625,0.000) {$2$};
+\draw (8.438,0.000) -- +(0,0.1); \node[below] at (8.438,0.000) {$3$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,1.667) -- +(0.1,0); \node[left] at (0.000,1.667) {$0.1$};
+\draw (0.000,3.333) -- +(0.1,0); \node[left] at (0.000,3.333) {$0.2$};
+\draw (0.000,5.000) -- +(0.1,0); \node[left] at (0.000,5.000) {$0.3$};
+\node[below] at (4.50,-0.5) {width $\mu$};
+\node[rotate=90] at (-1.05,2.50) {entropy per unit length};
+\end{tikzpicture}
+\caption{Entropy per unit length of the model~\eqref{eq:beb} (triangles) and the bound $0.0966/M$ (line) against the width $\mu$ of the interval in which the Hamiltonian depends on $k_y$.}\label{fig:beb}
+\end{figure}
+
+\subsection*{The Hofstadter model}
+A particle hops with amplitude $J=1$ between neighbours of the square lattice with the fraction $1/q$ of a flux quantum through each plaquette~\cite{Hof76}, and the lowest band is filled.\phantomsection\label{def:hof} Here $v=2J$ exactly. Figure~\ref{fig:hof} shows the entropy with the bound from $M$ and the bound from the gap. The ratio of the entropy to the first bound falls from $3.30$ at $q=3$ to $1.42$ at $q=8$. For small flux the lowest band becomes the lowest Landau level, with the ratio $1.49$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,5.00);
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick] (0.750,1.316) -- (2.250,1.860) -- (3.750,2.090) -- (5.250,2.133) -- (6.750,2.077) -- (8.250,1.985);
+\end{scope}
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick,dashed] (0.750,1.021) -- (2.250,1.232) -- (3.750,1.251) -- (5.250,1.194) -- (6.750,1.108) -- (8.250,1.018);
+\end{scope}
+\draw[fill=white] (0.750,4.345) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (2.250,3.823) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (3.750,3.460) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.250,3.195) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (6.750,2.988) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (8.250,2.818) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw (0.750,0.000) -- +(0,0.1); \node[below] at (0.750,0.000) {$3$};
+\draw (2.250,0.000) -- +(0,0.1); \node[below] at (2.250,0.000) {$4$};
+\draw (3.750,0.000) -- +(0,0.1); \node[below] at (3.750,0.000) {$5$};
+\draw (5.250,0.000) -- +(0,0.1); \node[below] at (5.250,0.000) {$6$};
+\draw (6.750,0.000) -- +(0,0.1); \node[below] at (6.750,0.000) {$7$};
+\draw (8.250,0.000) -- +(0,0.1); \node[below] at (8.250,0.000) {$8$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,1.667) -- +(0.1,0); \node[left] at (0.000,1.667) {$0.1$};
+\draw (0.000,3.333) -- +(0.1,0); \node[left] at (0.000,3.333) {$0.2$};
+\draw (0.000,5.000) -- +(0.1,0); \node[left] at (0.000,5.000) {$0.3$};
+\node[below] at (4.50,-0.5) {$q$};
+\node[rotate=90] at (-1.15,2.50) {entropy per unit length};
+\end{tikzpicture}
+\caption{Hofstadter model with flux $1/q$ and the lowest band filled: entropy per unit length (squares), the bound $0.0966/M$ (solid line) and the bound $0.0966\,\Delta/v$ (dashed line).}\label{fig:hof}
+\end{figure}
+
+\subsection*{Disorder}
+We added independent random numbers, uniform in $[-W/2,W/2]$, to the mass and to the potential on every site of the model~\eqref{eq:qwz} at $m=-1$.\phantomsection\label{def:W} The torus had $16\times14$ sites, with three samples and four values of the flux through it. Because $y$ is not defined on a torus we used the operator $U_1=e^{2\pi iY/14}$ and took $\|[U_1,P]\|/(2\sin(\pi/14))$ for $M$.\phantomsection\label{def:U1} Figure~\ref{fig:disorder} shows the mean entropy and the bound with the largest $M$ among the samples. Disorder lowers the bound, because $M$ grows, and the entropy hardly changes.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,5.00);
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick] (0.281,2.146) -- (1.687,1.960) -- (3.094,1.707) -- (4.500,1.452) -- (5.906,1.172) -- (7.312,0.775) -- (8.719,0.557);
+\end{scope}
+\draw[fill=black] (0.281,4.054) circle (0.075);
+\draw[fill=black] (1.687,4.060) circle (0.075);
+\draw[fill=black] (3.094,4.075) circle (0.075);
+\draw[fill=black] (4.500,4.092) circle (0.075);
+\draw[fill=black] (5.906,4.101) circle (0.075);
+\draw[fill=black] (7.312,4.120) circle (0.075);
+\draw[fill=black] (8.719,4.174) circle (0.075);
+\draw (0.281,0.000) -- +(0,0.1); \node[below] at (0.281,0.000) {$0$};
+\draw (3.094,0.000) -- +(0,0.1); \node[below] at (3.094,0.000) {$1$};
+\draw (5.906,0.000) -- +(0,0.1); \node[below] at (5.906,0.000) {$2$};
+\draw (8.719,0.000) -- +(0,0.1); \node[below] at (8.719,0.000) {$3$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,1.111) -- +(0.1,0); \node[left] at (0.000,1.111) {$0.1$};
+\draw (0.000,2.222) -- +(0.1,0); \node[left] at (0.000,2.222) {$0.2$};
+\draw (0.000,3.333) -- +(0.1,0); \node[left] at (0.000,3.333) {$0.3$};
+\draw (0.000,4.444) -- +(0.1,0); \node[left] at (0.000,4.444) {$0.4$};
+\node[below] at (4.50,-0.5) {strength $W$ of the disorder};
+\node[rotate=90] at (-1.05,2.50) {entropy per unit length};
+\end{tikzpicture}
+\caption{The model~\eqref{eq:qwz} at mass $-1$ with disorder of strength $W$: mean entropy per unit length (filled circles) and the bound $0.0966/M$ (line). The smallest gap found was $2.00$ at $W=0$ and $0.01$ at $W=3$.}\label{fig:disorder}
+\end{figure}
+
+\emph{Larger Chern numbers.} The bound has the factor $|C|$. To test it we took the models $d=(\operatorname{Re}z^p,\operatorname{Im}z^p,\,m+\cos k_x+\cos k_y)$ with $z=\sin k_x+i\sin k_y$ and $p=1,2,3$; for $p=1$ this is the model~\eqref{eq:qwz}. For $0<m<2$ the lower band has the Chern number $p$, which the program \texttt{higher\_chern.py} confirms by summing the Berry flux over the plaquettes of a $90\times90$ grid. The same program computes, at the nine masses $m=0.2,0.4,\dots,1.8$, the entropy and the number variance per unit length of the cut and the largest speed $M$. Figure~\ref{fig:ratio_s} shows $M$ times the entropy divided by $0.0966\,|C|$: it is at least $1.88$, $3.00$ and $3.72$ for $p=1,2,3$. Figure~\ref{fig:ratio_v} shows $M$ times the variance divided by $|C|/32$: at least $1.72$, $2.74$ and $3.40$. So the bound holds with room to spare, and the room does not shrink as $|C|$ grows. Figures~\ref{fig:flow2} and~\ref{fig:flow3} show the angles of the levels at $m=1$ for $p=2$ and $p=3$, and Figure~\ref{fig:dens2} the density of levels divided by $|C|/(2\pi M)$ at $m=1$: no point lies below $1$, and the lowest are $1.00$, $1.80$ and $2.25$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (10.00,5.60);
+\draw[fill=white] (0.167,1.482) circle (0.075);
+\draw[fill=white] (0.167,4.565) circle (0.075);
+\draw[fill=white] (0.333,1.721) circle (0.075);
+\draw[fill=white] (0.333,4.762) circle (0.075);
+\draw[fill=white] (0.500,1.963) circle (0.075);
+\draw[fill=white] (0.500,4.935) circle (0.075);
+\draw[fill=white] (0.667,2.202) circle (0.075);
+\draw[fill=white] (0.667,5.082) circle (0.075);
+\draw[fill=white] (0.833,0.404) circle (0.075);
+\draw[fill=white] (0.833,2.434) circle (0.075);
+\draw[fill=white] (0.833,5.203) circle (0.075);
+\draw[fill=white] (1.000,0.456) circle (0.075);
+\draw[fill=white] (1.000,2.657) circle (0.075);
+\draw[fill=white] (1.167,0.504) circle (0.075);
+\draw[fill=white] (1.167,2.866) circle (0.075);
+\draw[fill=white] (1.333,0.545) circle (0.075);
+\draw[fill=white] (1.333,3.060) circle (0.075);
+\draw[fill=white] (1.500,0.580) circle (0.075);
+\draw[fill=white] (1.500,3.235) circle (0.075);
+\draw[fill=white] (1.667,0.607) circle (0.075);
+\draw[fill=white] (1.667,3.390) circle (0.075);
+\draw[fill=white] (1.833,0.626) circle (0.075);
+\draw[fill=white] (1.833,3.525) circle (0.075);
+\draw[fill=white] (2.000,0.640) circle (0.075);
+\draw[fill=white] (2.000,3.641) circle (0.075);
+\draw[fill=white] (2.167,0.649) circle (0.075);
+\draw[fill=white] (2.167,3.741) circle (0.075);
+\draw[fill=white] (2.333,0.654) circle (0.075);
+\draw[fill=white] (2.333,3.829) circle (0.075);
+\draw[fill=white] (2.500,0.656) circle (0.075);
+\draw[fill=white] (2.500,3.906) circle (0.075);
+\draw[fill=white] (2.667,0.656) circle (0.075);
+\draw[fill=white] (2.667,3.978) circle (0.075);
+\draw[fill=white] (2.833,0.654) circle (0.075);
+\draw[fill=white] (2.833,4.048) circle (0.075);
+\draw[fill=white] (3.000,0.650) circle (0.075);
+\draw[fill=white] (3.000,4.121) circle (0.075);
+\draw[fill=white] (3.167,0.643) circle (0.075);
+\draw[fill=white] (3.167,4.199) circle (0.075);
+\draw[fill=white] (3.333,0.632) circle (0.075);
+\draw[fill=white] (3.333,4.288) circle (0.075);
+\draw[fill=white] (3.500,0.616) circle (0.075);
+\draw[fill=white] (3.500,4.388) circle (0.075);
+\draw[fill=white] (3.667,0.593) circle (0.075);
+\draw[fill=white] (3.667,4.501) circle (0.075);
+\draw[fill=white] (3.833,0.562) circle (0.075);
+\draw[fill=white] (3.833,4.623) circle (0.075);
+\draw[fill=white] (4.000,0.523) circle (0.075);
+\draw[fill=white] (4.000,4.751) circle (0.075);
+\draw[fill=white] (4.167,0.476) circle (0.075);
+\draw[fill=white] (4.167,4.879) circle (0.075);
+\draw[fill=white] (4.333,0.423) circle (0.075);
+\draw[fill=white] (4.333,5.002) circle (0.075);
+\draw[fill=white] (4.500,0.367) circle (0.075);
+\draw[fill=white] (4.500,5.116) circle (0.075);
+\draw[fill=white] (4.667,5.218) circle (0.075);
+\draw[fill=white] (5.417,0.432) circle (0.075);
+\draw[fill=white] (5.583,0.540) circle (0.075);
+\draw[fill=white] (5.583,5.205) circle (0.075);
+\draw[fill=white] (5.750,0.659) circle (0.075);
+\draw[fill=white] (5.750,5.150) circle (0.075);
+\draw[fill=white] (5.917,0.785) circle (0.075);
+\draw[fill=white] (5.917,5.100) circle (0.075);
+\draw[fill=white] (6.083,0.913) circle (0.075);
+\draw[fill=white] (6.083,5.056) circle (0.075);
+\draw[fill=white] (6.250,1.039) circle (0.075);
+\draw[fill=white] (6.250,5.021) circle (0.075);
+\draw[fill=white] (6.417,1.157) circle (0.075);
+\draw[fill=white] (6.417,4.994) circle (0.075);
+\draw[fill=white] (6.583,1.264) circle (0.075);
+\draw[fill=white] (6.583,4.975) circle (0.075);
+\draw[fill=white] (6.750,1.358) circle (0.075);
+\draw[fill=white] (6.750,4.962) circle (0.075);
+\draw[fill=white] (6.917,1.441) circle (0.075);
+\draw[fill=white] (6.917,4.953) circle (0.075);
+\draw[fill=white] (7.083,1.516) circle (0.075);
+\draw[fill=white] (7.083,4.948) circle (0.075);
+\draw[fill=white] (7.250,1.587) circle (0.075);
+\draw[fill=white] (7.250,4.944) circle (0.075);
+\draw[fill=white] (7.417,1.657) circle (0.075);
+\draw[fill=white] (7.417,4.943) circle (0.075);
+\draw[fill=white] (7.583,1.732) circle (0.075);
+\draw[fill=white] (7.583,4.945) circle (0.075);
+\draw[fill=white] (7.750,1.814) circle (0.075);
+\draw[fill=white] (7.750,4.948) circle (0.075);
+\draw[fill=white] (7.917,1.907) circle (0.075);
+\draw[fill=white] (7.917,4.955) circle (0.075);
+\draw[fill=white] (8.083,2.015) circle (0.075);
+\draw[fill=white] (8.083,4.966) circle (0.075);
+\draw[fill=white] (8.250,2.140) circle (0.075);
+\draw[fill=white] (8.250,4.983) circle (0.075);
+\draw[fill=white] (8.417,2.285) circle (0.075);
+\draw[fill=white] (8.417,5.006) circle (0.075);
+\draw[fill=white] (8.583,2.450) circle (0.075);
+\draw[fill=white] (8.583,5.036) circle (0.075);
+\draw[fill=white] (8.750,2.635) circle (0.075);
+\draw[fill=white] (8.750,5.075) circle (0.075);
+\draw[fill=white] (8.917,2.837) circle (0.075);
+\draw[fill=white] (8.917,5.120) circle (0.075);
+\draw[fill=white] (9.083,3.053) circle (0.075);
+\draw[fill=white] (9.083,5.170) circle (0.075);
+\draw[fill=white] (9.250,0.454) circle (0.075);
+\draw[fill=white] (9.250,3.281) circle (0.075);
+\draw[fill=white] (9.250,5.222) circle (0.075);
+\draw[fill=white] (9.417,0.588) circle (0.075);
+\draw[fill=white] (9.417,3.517) circle (0.075);
+\draw[fill=white] (9.583,0.748) circle (0.075);
+\draw[fill=white] (9.583,3.758) circle (0.075);
+\draw[fill=white] (9.750,0.934) circle (0.075);
+\draw[fill=white] (9.750,3.999) circle (0.075);
+\draw[fill=white] (9.917,1.141) circle (0.075);
+\draw[fill=white] (9.917,4.235) circle (0.075);
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$-\pi$};
+\draw (5.000,0.000) -- +(0,0.1); \node[below] at (5.000,0.000) {$0$};
+\draw (10.000,0.000) -- +(0,0.1); \node[below] at (10.000,0.000) {$\pi$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,2.800) -- +(0.1,0); \node[left] at (0.000,2.800) {$\pi/4$};
+\draw (0.000,5.600) -- +(0.1,0); \node[left] at (0.000,5.600) {$\pi/2$};
+\node[below] at (5.00,-0.5) {momentum $k$ along the cut};
+\node[rotate=90] at (-1.05,2.80) {angle $a_j(k)$};
+\end{tikzpicture}
+\caption{The angles $a_j(k)$ of the levels at one cut for $p=2$ and $m=1$, where $C=2$ and $M=1.00$.}\label{fig:flow2}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (10.00,5.60);
+\draw[fill=white] (0.167,0.475) circle (0.075);
+\draw[fill=white] (0.167,3.160) circle (0.075);
+\draw[fill=white] (0.333,0.672) circle (0.075);
+\draw[fill=white] (0.333,3.509) circle (0.075);
+\draw[fill=white] (0.500,0.896) circle (0.075);
+\draw[fill=white] (0.500,3.838) circle (0.075);
+\draw[fill=white] (0.667,0.407) circle (0.075);
+\draw[fill=white] (0.667,1.142) circle (0.075);
+\draw[fill=white] (0.667,4.140) circle (0.075);
+\draw[fill=white] (0.833,0.505) circle (0.075);
+\draw[fill=white] (0.833,1.403) circle (0.075);
+\draw[fill=white] (0.833,4.409) circle (0.075);
+\draw[fill=white] (1.000,0.609) circle (0.075);
+\draw[fill=white] (1.000,1.674) circle (0.075);
+\draw[fill=white] (1.000,4.640) circle (0.075);
+\draw[fill=white] (1.167,0.714) circle (0.075);
+\draw[fill=white] (1.167,1.948) circle (0.075);
+\draw[fill=white] (1.167,4.832) circle (0.075);
+\draw[fill=white] (1.333,0.811) circle (0.075);
+\draw[fill=white] (1.333,2.218) circle (0.075);
+\draw[fill=white] (1.333,4.983) circle (0.075);
+\draw[fill=white] (1.500,0.894) circle (0.075);
+\draw[fill=white] (1.500,2.472) circle (0.075);
+\draw[fill=white] (1.500,5.098) circle (0.075);
+\draw[fill=white] (1.667,0.959) circle (0.075);
+\draw[fill=white] (1.667,2.698) circle (0.075);
+\draw[fill=white] (1.667,5.182) circle (0.075);
+\draw[fill=white] (1.833,1.005) circle (0.075);
+\draw[fill=white] (1.833,2.892) circle (0.075);
+\draw[fill=white] (1.833,5.241) circle (0.075);
+\draw[fill=white] (2.000,1.034) circle (0.075);
+\draw[fill=white] (2.000,3.054) circle (0.075);
+\draw[fill=white] (2.167,1.048) circle (0.075);
+\draw[fill=white] (2.167,3.187) circle (0.075);
+\draw[fill=white] (2.333,1.050) circle (0.075);
+\draw[fill=white] (2.333,3.299) circle (0.075);
+\draw[fill=white] (2.500,1.041) circle (0.075);
+\draw[fill=white] (2.500,3.397) circle (0.075);
+\draw[fill=white] (2.667,1.021) circle (0.075);
+\draw[fill=white] (2.667,3.491) circle (0.075);
+\draw[fill=white] (2.833,0.990) circle (0.075);
+\draw[fill=white] (2.833,3.588) circle (0.075);
+\draw[fill=white] (3.000,0.948) circle (0.075);
+\draw[fill=white] (3.000,3.699) circle (0.075);
+\draw[fill=white] (3.167,0.892) circle (0.075);
+\draw[fill=white] (3.167,3.832) circle (0.075);
+\draw[fill=white] (3.333,0.824) circle (0.075);
+\draw[fill=white] (3.333,3.996) circle (0.075);
+\draw[fill=white] (3.500,0.742) circle (0.075);
+\draw[fill=white] (3.500,4.193) circle (0.075);
+\draw[fill=white] (3.667,0.647) circle (0.075);
+\draw[fill=white] (3.667,4.413) circle (0.075);
+\draw[fill=white] (3.833,0.546) circle (0.075);
+\draw[fill=white] (3.833,4.640) circle (0.075);
+\draw[fill=white] (4.000,0.443) circle (0.075);
+\draw[fill=white] (4.000,4.857) circle (0.075);
+\draw[fill=white] (4.167,5.048) circle (0.075);
+\draw[fill=white] (4.333,5.207) circle (0.075);
+\draw[fill=white] (4.500,5.239) circle (0.075);
+\draw[fill=white] (4.667,5.234) circle (0.075);
+\draw[fill=white] (4.833,5.232) circle (0.075);
+\draw[fill=white] (5.000,0.363) circle (0.075);
+\draw[fill=white] (5.000,5.237) circle (0.075);
+\draw[fill=white] (5.167,0.368) circle (0.075);
+\draw[fill=white] (5.333,0.366) circle (0.075);
+\draw[fill=white] (5.500,0.361) circle (0.075);
+\draw[fill=white] (5.667,0.393) circle (0.075);
+\draw[fill=white] (5.833,0.552) circle (0.075);
+\draw[fill=white] (6.000,0.743) circle (0.075);
+\draw[fill=white] (6.000,5.157) circle (0.075);
+\draw[fill=white] (6.167,0.960) circle (0.075);
+\draw[fill=white] (6.167,5.054) circle (0.075);
+\draw[fill=white] (6.333,1.187) circle (0.075);
+\draw[fill=white] (6.333,4.953) circle (0.075);
+\draw[fill=white] (6.500,1.407) circle (0.075);
+\draw[fill=white] (6.500,4.858) circle (0.075);
+\draw[fill=white] (6.667,1.604) circle (0.075);
+\draw[fill=white] (6.667,4.776) circle (0.075);
+\draw[fill=white] (6.833,1.768) circle (0.075);
+\draw[fill=white] (6.833,4.708) circle (0.075);
+\draw[fill=white] (7.000,1.901) circle (0.075);
+\draw[fill=white] (7.000,4.652) circle (0.075);
+\draw[fill=white] (7.167,2.012) circle (0.075);
+\draw[fill=white] (7.167,4.610) circle (0.075);
+\draw[fill=white] (7.333,2.109) circle (0.075);
+\draw[fill=white] (7.333,4.579) circle (0.075);
+\draw[fill=white] (7.500,2.203) circle (0.075);
+\draw[fill=white] (7.500,4.559) circle (0.075);
+\draw[fill=white] (7.667,2.301) circle (0.075);
+\draw[fill=white] (7.667,4.550) circle (0.075);
+\draw[fill=white] (7.833,2.413) circle (0.075);
+\draw[fill=white] (7.833,4.552) circle (0.075);
+\draw[fill=white] (8.000,2.546) circle (0.075);
+\draw[fill=white] (8.000,4.566) circle (0.075);
+\draw[fill=white] (8.167,0.359) circle (0.075);
+\draw[fill=white] (8.167,2.708) circle (0.075);
+\draw[fill=white] (8.167,4.595) circle (0.075);
+\draw[fill=white] (8.333,0.418) circle (0.075);
+\draw[fill=white] (8.333,2.902) circle (0.075);
+\draw[fill=white] (8.333,4.641) circle (0.075);
+\draw[fill=white] (8.500,0.502) circle (0.075);
+\draw[fill=white] (8.500,3.128) circle (0.075);
+\draw[fill=white] (8.500,4.706) circle (0.075);
+\draw[fill=white] (8.667,0.617) circle (0.075);
+\draw[fill=white] (8.667,3.382) circle (0.075);
+\draw[fill=white] (8.667,4.789) circle (0.075);
+\draw[fill=white] (8.833,0.768) circle (0.075);
+\draw[fill=white] (8.833,3.652) circle (0.075);
+\draw[fill=white] (8.833,4.886) circle (0.075);
+\draw[fill=white] (9.000,0.960) circle (0.075);
+\draw[fill=white] (9.000,3.926) circle (0.075);
+\draw[fill=white] (9.000,4.991) circle (0.075);
+\draw[fill=white] (9.167,1.191) circle (0.075);
+\draw[fill=white] (9.167,4.197) circle (0.075);
+\draw[fill=white] (9.167,5.095) circle (0.075);
+\draw[fill=white] (9.333,1.460) circle (0.075);
+\draw[fill=white] (9.333,4.458) circle (0.075);
+\draw[fill=white] (9.333,5.193) circle (0.075);
+\draw[fill=white] (9.500,1.762) circle (0.075);
+\draw[fill=white] (9.500,4.704) circle (0.075);
+\draw[fill=white] (9.667,2.091) circle (0.075);
+\draw[fill=white] (9.667,4.928) circle (0.075);
+\draw[fill=white] (9.833,2.440) circle (0.075);
+\draw[fill=white] (9.833,5.125) circle (0.075);
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$-\pi$};
+\draw (5.000,0.000) -- +(0,0.1); \node[below] at (5.000,0.000) {$0$};
+\draw (10.000,0.000) -- +(0,0.1); \node[below] at (10.000,0.000) {$\pi$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,2.800) -- +(0.1,0); \node[left] at (0.000,2.800) {$\pi/4$};
+\draw (0.000,5.600) -- +(0.1,0); \node[left] at (0.000,5.600) {$\pi/2$};
+\node[below] at (5.00,-0.5) {momentum $k$ along the cut};
+\node[rotate=90] at (-1.05,2.80) {angle $a_j(k)$};
+\end{tikzpicture}
+\caption{The angles $a_j(k)$ of the levels at one cut for $p=3$ and $m=1$, where $C=3$ and $M=1.50$.}\label{fig:flow3}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,5.00);
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thin] (0.000,0.385) -- (9.000,0.385);
+\end{scope}
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick] (0.900,4.697) -- (1.800,2.207) -- (2.700,1.383) -- (3.600,0.972) -- (4.500,0.727) -- (5.400,0.844) -- (6.300,1.039) -- (7.200,1.429) -- (8.100,2.601);
+\end{scope}
+\draw[fill=white] (0.900,4.697) circle (0.075);
+\draw[fill=white] (1.800,2.207) circle (0.075);
+\draw[fill=white] (2.700,1.383) circle (0.075);
+\draw[fill=white] (3.600,0.972) circle (0.075);
+\draw[fill=white] (4.500,0.727) circle (0.075);
+\draw[fill=white] (5.400,0.844) circle (0.075);
+\draw[fill=white] (6.300,1.039) circle (0.075);
+\draw[fill=white] (7.200,1.429) circle (0.075);
+\draw[fill=white] (8.100,2.601) circle (0.075);
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick,dashed] (0.900,2.924) -- (1.800,1.971) -- (2.700,1.549) -- (3.600,1.303) -- (4.500,1.154) -- (5.400,1.174) -- (6.300,1.253) -- (7.200,1.420) -- (8.100,1.844);
+\end{scope}
+\draw[fill=white] (0.900,2.924) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.800,1.971) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.700,1.549) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.600,1.303) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.500,1.154) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.400,1.174) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.300,1.253) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.200,1.420) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (8.100,1.844) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick,dotted] (0.900,3.263) -- (1.800,2.251) -- (2.700,1.831) -- (3.600,1.584) -- (4.500,1.432) -- (5.400,1.450) -- (6.300,1.529) -- (7.200,1.701) -- (8.100,2.188);
+\end{scope}
+\draw[fill=white] (0.900,3.263) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (1.800,2.251) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (2.700,1.831) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (3.600,1.584) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (4.500,1.432) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.400,1.450) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (6.300,1.529) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (7.200,1.701) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (8.100,2.188) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$0$};
+\draw (2.250,0.000) -- +(0,0.1); \node[below] at (2.250,0.000) {$0.5$};
+\draw (4.500,0.000) -- +(0,0.1); \node[below] at (4.500,0.000) {$1$};
+\draw (6.750,0.000) -- +(0,0.1); \node[below] at (6.750,0.000) {$1.5$};
+\draw (9.000,0.000) -- +(0,0.1); \node[below] at (9.000,0.000) {$2$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,0.769) -- +(0.1,0); \node[left] at (0.000,0.769) {$2$};
+\draw (0.000,1.538) -- +(0.1,0); \node[left] at (0.000,1.538) {$4$};
+\draw (0.000,2.308) -- +(0.1,0); \node[left] at (0.000,2.308) {$6$};
+\draw (0.000,3.077) -- +(0.1,0); \node[left] at (0.000,3.077) {$8$};
+\draw (0.000,3.846) -- +(0.1,0); \node[left] at (0.000,3.846) {$10$};
+\draw (0.000,4.615) -- +(0.1,0); \node[left] at (0.000,4.615) {$12$};
+\node[below] at (4.50,-0.5) {mass $m$};
+\node[rotate=90] at (-0.80,2.50) {$M\,S\,/\,(0.0966\,|C|)$};
+\end{tikzpicture}
+\caption{The product of $M$ and the entropy per unit length, divided by $0.0966\,|C|$, against the mass $m$, for $p=1$ (circles), $2$ (triangles) and $3$ (squares). Theorem~\ref{thm:main} says that no point lies below the line at $1$.}\label{fig:ratio_s}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,5.00);
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thin] (0.000,0.417) -- (9.000,0.417);
+\end{scope}
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick] (0.900,4.767) -- (1.800,2.234) -- (2.700,1.393) -- (3.600,0.973) -- (4.500,0.721) -- (5.400,0.828) -- (6.300,1.002) -- (7.200,1.345) -- (8.100,2.348);
+\end{scope}
+\draw[fill=white] (0.900,4.767) circle (0.075);
+\draw[fill=white] (1.800,2.234) circle (0.075);
+\draw[fill=white] (2.700,1.393) circle (0.075);
+\draw[fill=white] (3.600,0.973) circle (0.075);
+\draw[fill=white] (4.500,0.721) circle (0.075);
+\draw[fill=white] (5.400,0.828) circle (0.075);
+\draw[fill=white] (6.300,1.002) circle (0.075);
+\draw[fill=white] (7.200,1.345) circle (0.075);
+\draw[fill=white] (8.100,2.348) circle (0.075);
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick,dashed] (0.900,3.060) -- (1.800,2.029) -- (2.700,1.574) -- (3.600,1.308) -- (4.500,1.145) -- (5.400,1.150) -- (6.300,1.211) -- (7.200,1.350) -- (8.100,1.717);
+\end{scope}
+\draw[fill=white] (0.900,3.060) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.800,2.029) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.700,1.574) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.600,1.308) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.500,1.145) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.400,1.150) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.300,1.211) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.200,1.350) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (8.100,1.717) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick,dotted] (0.900,3.355) -- (1.800,2.288) -- (2.700,1.844) -- (3.600,1.582) -- (4.500,1.421) -- (5.400,1.427) -- (6.300,1.494) -- (7.200,1.646) -- (8.100,2.084);
+\end{scope}
+\draw[fill=white] (0.900,3.355) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (1.800,2.288) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (2.700,1.844) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (3.600,1.582) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (4.500,1.421) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.400,1.427) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (6.300,1.494) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (7.200,1.646) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (8.100,2.084) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$0$};
+\draw (2.250,0.000) -- +(0,0.1); \node[below] at (2.250,0.000) {$0.5$};
+\draw (4.500,0.000) -- +(0,0.1); \node[below] at (4.500,0.000) {$1$};
+\draw (6.750,0.000) -- +(0,0.1); \node[below] at (6.750,0.000) {$1.5$};
+\draw (9.000,0.000) -- +(0,0.1); \node[below] at (9.000,0.000) {$2$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,0.833) -- +(0.1,0); \node[left] at (0.000,0.833) {$2$};
+\draw (0.000,1.667) -- +(0.1,0); \node[left] at (0.000,1.667) {$4$};
+\draw (0.000,2.500) -- +(0.1,0); \node[left] at (0.000,2.500) {$6$};
+\draw (0.000,3.333) -- +(0.1,0); \node[left] at (0.000,3.333) {$8$};
+\draw (0.000,4.167) -- +(0.1,0); \node[left] at (0.000,4.167) {$10$};
+\draw (0.000,5.000) -- +(0.1,0); \node[left] at (0.000,5.000) {$12$};
+\node[below] at (4.50,-0.5) {mass $m$};
+\node[rotate=90] at (-0.80,2.50) {$32\,M\,V\,/\,|C|$};
+\end{tikzpicture}
+\caption{The product of $M$ and the number variance per unit length, divided by $|C|/32$, against the mass $m$, for $p=1$ (circles), $2$ (triangles) and $3$ (squares). No point lies below the line at $1$.}\label{fig:ratio_v}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,5.40);
+\begin{scope}\clip (0,0) rectangle (9.00,5.40);
+\draw[thick] (0.000,0.540) -- (9.000,0.540);
+\end{scope}
+\draw[fill=white] (1.250,2.457) circle (0.075);
+\draw[fill=white] (1.750,1.755) circle (0.075);
+\draw[fill=white] (2.250,1.269) circle (0.075);
+\draw[fill=white] (2.750,0.918) circle (0.075);
+\draw[fill=white] (3.250,0.702) circle (0.075);
+\draw[fill=white] (3.750,0.621) circle (0.075);
+\draw[fill=white] (4.250,0.540) circle (0.075);
+\draw[fill=white] (4.750,0.540) circle (0.075);
+\draw[fill=white] (5.250,0.621) circle (0.075);
+\draw[fill=white] (5.750,0.702) circle (0.075);
+\draw[fill=white] (6.250,0.918) circle (0.075);
+\draw[fill=white] (6.750,1.269) circle (0.075);
+\draw[fill=white] (7.250,1.755) circle (0.075);
+\draw[fill=white] (7.750,2.457) circle (0.075);
+\draw[fill=white] (1.250,4.590) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.750,1.350) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.250,1.647) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (2.750,1.701) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.250,1.296) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (3.750,1.080) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.250,0.972) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (4.750,0.972) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.250,1.080) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (5.750,1.296) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.250,1.701) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (6.750,1.647) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.250,1.350) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (7.750,4.590) ++(0,0.095) -- +(-0.09,-0.16) -- +(0.09,-0.16) -- cycle;
+\draw[fill=white] (1.250,3.942) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (1.750,4.104) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (2.250,1.215) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (2.750,1.323) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (3.250,1.647) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (3.750,1.620) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (4.250,1.350) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (4.750,1.350) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.250,1.620) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.750,1.647) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (6.250,1.323) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (6.750,1.215) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (7.250,4.104) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (7.750,3.942) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$0$};
+\draw (4.500,0.000) -- +(0,0.1); \node[below] at (4.500,0.000) {$\pi/4$};
+\draw (9.000,0.000) -- +(0,0.1); \node[below] at (9.000,0.000) {$\pi/2$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,1.080) -- +(0.1,0); \node[left] at (0.000,1.080) {$2$};
+\draw (0.000,2.160) -- +(0.1,0); \node[left] at (0.000,2.160) {$4$};
+\draw (0.000,3.240) -- +(0.1,0); \node[left] at (0.000,3.240) {$6$};
+\draw (0.000,4.320) -- +(0.1,0); \node[left] at (0.000,4.320) {$8$};
+\draw (0.000,5.400) -- +(0.1,0); \node[left] at (0.000,5.400) {$10$};
+\node[below] at (4.50,-0.5) {angle $a$};
+\node[rotate=90] at (-0.80,2.70) {density / bound};
+\end{tikzpicture}
+\caption{Density of levels per unit length and unit angle, divided by the bound $|C|/(2\pi M)$, at $m=1$ for $p=1$ (circles), $2$ (triangles) and $3$ (squares). The two bins at each end are left out, as in Figure~\ref{fig:dens}.}\label{fig:dens2}
+\end{figure}
+
+\section{What could be measured}\label{sec:exp}
+
+The number variance and the parity in Corollary~\ref{cor:square} do not need the reduced state. They need snapshots in which the particles are counted site by site, and quantum gas microscopes~\cite{Bakr09} provide these. The Hofstadter model has been realised with cold atoms, and the Chern number of its lowest band has been measured through the drift of the cloud~\cite{Aid15}. The bound applies to spin-polarised fermions that fill this band. Paul~\cite{Paul24} has proposed number fluctuations as a probe of the entanglement that comes from the geometry of the bands. Three tests of the bounds seem worthwhile.
+
+\emph{Number fluctuations.} Count the particles in squares of side $L$ and plot the variance against $L$. The slope divided by $4$ is the variance per unit length of the cut. For flux $1/4$ it is $0.0674$ per lattice spacing, and Theorem~\ref{thm:main} puts the minimum at $0.0361$ (Figure~\ref{fig:var}). A trivial insulator has no minimum: with all particles on single sites the slope is zero.
+
+\emph{An upper bound for the Chern number.} Let $V$ be the variance per unit length of the boundary for large squares. Read backwards, \eqref{eq:var} says
+\begin{equation}\label{eq:upper}
+|C|\le32\,M\,V\le32\,\frac v\Delta\,V ,
+\end{equation}
+where $M$ and $v$ are the larger values of the two directions. For flux $1/4$ the first right side is $1.87$, so the fluctuations together with $M$ exclude $|C|\ge2$. The second needs only the gap and the hopping amplitude. It is $2.82$ and excludes $|C|\ge3$. The constant $M$ can be taken from the measured decay of the one-particle correlations.
+
+\emph{Parity.} In many microscopes pairs of atoms are lost, and what is seen is the parity of each site. The product over a region is $(-1)^Q$. By~\eqref{eq:fcs} its mean decays at least like $2^{-|C|\mathcal L/4}$. Figure~\ref{fig:fcs} shows the full counting statistics of two models with the bound.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,5.00);
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick] (0.750,1.419) -- (2.250,2.006) -- (3.750,2.255) -- (5.250,2.301) -- (6.750,2.240) -- (8.250,2.142);
+\end{scope}
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick,dashed] (0.750,1.101) -- (2.250,1.329) -- (3.750,1.349) -- (5.250,1.288) -- (6.750,1.196) -- (8.250,1.098);
+\end{scope}
+\draw[fill=white] (0.750,4.071) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (2.250,3.742) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (3.750,3.474) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.250,3.249) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (6.750,3.059) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (8.250,2.897) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw (0.750,0.000) -- +(0,0.1); \node[below] at (0.750,0.000) {$3$};
+\draw (2.250,0.000) -- +(0,0.1); \node[below] at (2.250,0.000) {$4$};
+\draw (3.750,0.000) -- +(0,0.1); \node[below] at (3.750,0.000) {$5$};
+\draw (5.250,0.000) -- +(0,0.1); \node[below] at (5.250,0.000) {$6$};
+\draw (6.750,0.000) -- +(0,0.1); \node[below] at (6.750,0.000) {$7$};
+\draw (8.250,0.000) -- +(0,0.1); \node[below] at (8.250,0.000) {$8$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,1.111) -- +(0.1,0); \node[left] at (0.000,1.111) {$0.02$};
+\draw (0.000,2.222) -- +(0.1,0); \node[left] at (0.000,2.222) {$0.04$};
+\draw (0.000,3.333) -- +(0.1,0); \node[left] at (0.000,3.333) {$0.06$};
+\draw (0.000,4.444) -- +(0.1,0); \node[left] at (0.000,4.444) {$0.08$};
+\node[below] at (4.50,-0.5) {$q$};
+\node[rotate=90] at (-1.15,2.50) {variance per unit length};
+\end{tikzpicture}
+\caption{Number variance per unit length of the cut in the Hofstadter model with flux $1/q$ (squares), with the bounds $1/(32M)$ (solid line) and $\Delta/(32v)$ (dashed line).}\label{fig:var}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) rectangle (9.00,5.00);
+\begin{scope}\clip (0,0) rectangle (9.00,5.00);
+\draw[thick] (0.000,-0.000) -- (0.090,0.000) -- (0.180,0.001) -- (0.270,0.002) -- (0.360,0.004) -- (0.450,0.006) -- (0.540,0.009) -- (0.630,0.013) -- (0.720,0.016) -- (0.810,0.021) -- (0.900,0.026) -- (0.990,0.031) -- (1.080,0.037) -- (1.170,0.044) -- (1.260,0.050) -- (1.350,0.058) -- (1.440,0.066) -- (1.530,0.075) -- (1.620,0.084) -- (1.710,0.093) -- (1.800,0.103) -- (1.890,0.114) -- (1.980,0.125) -- (2.070,0.137) -- (2.160,0.149) -- (2.250,0.162) -- (2.340,0.175) -- (2.430,0.189) -- (2.520,0.203) -- (2.610,0.218) -- (2.700,0.233) -- (2.790,0.249) -- (2.880,0.266) -- (2.970,0.283) -- (3.060,0.301) -- (3.150,0.319) -- (3.240,0.338) -- (3.330,0.357) -- (3.420,0.377) -- (3.510,0.397) -- (3.600,0.418) -- (3.690,0.440) -- (3.780,0.462) -- (3.870,0.485) -- (3.960,0.508) -- (4.050,0.532) -- (4.140,0.556) -- (4.230,0.581) -- (4.320,0.607) -- (4.410,0.633) -- (4.500,0.660) -- (4.590,0.687) -- (4.680,0.715) -- (4.770,0.744) -- (4.860,0.773) -- (4.950,0.803) -- (5.040,0.833) -- (5.130,0.865) -- (5.220,0.896) -- (5.310,0.929) -- (5.400,0.962) -- (5.490,0.995) -- (5.580,1.030) -- (5.670,1.065) -- (5.760,1.100) -- (5.850,1.137) -- (5.940,1.174) -- (6.030,1.211) -- (6.120,1.250) -- (6.210,1.289) -- (6.300,1.328) -- (6.390,1.369) -- (6.480,1.410) -- (6.570,1.452) -- (6.660,1.495) -- (6.750,1.538) -- (6.840,1.582) -- (6.930,1.627) -- (7.020,1.673) -- (7.110,1.719) -- (7.200,1.766) -- (7.290,1.814) -- (7.380,1.863) -- (7.470,1.912) -- (7.560,1.963) -- (7.650,2.014) -- (7.740,2.066) -- (7.830,2.119) -- (7.920,2.172) -- (8.010,2.227) -- (8.100,2.283) -- (8.190,2.339) -- (8.280,2.396) -- (8.370,2.454) -- (8.460,2.513) -- (8.550,2.573) -- (8.640,2.634) -- (8.730,2.696) -- (8.820,2.759) -- (8.910,2.823) -- (9.000,2.888);
+\end{scope}
+\draw[fill=white] (0.000,0.000) circle (0.075);
+\draw[fill=white] (0.375,0.008) circle (0.075);
+\draw[fill=white] (0.750,0.031) circle (0.075);
+\draw[fill=white] (1.125,0.069) circle (0.075);
+\draw[fill=white] (1.500,0.123) circle (0.075);
+\draw[fill=white] (1.875,0.192) circle (0.075);
+\draw[fill=white] (2.250,0.277) circle (0.075);
+\draw[fill=white] (2.625,0.376) circle (0.075);
+\draw[fill=white] (3.000,0.490) circle (0.075);
+\draw[fill=white] (3.375,0.618) circle (0.075);
+\draw[fill=white] (3.750,0.761) circle (0.075);
+\draw[fill=white] (4.125,0.918) circle (0.075);
+\draw[fill=white] (4.500,1.089) circle (0.075);
+\draw[fill=white] (4.875,1.272) circle (0.075);
+\draw[fill=white] (5.250,1.469) circle (0.075);
+\draw[fill=white] (5.625,1.678) circle (0.075);
+\draw[fill=white] (6.000,1.898) circle (0.075);
+\draw[fill=white] (6.375,2.129) circle (0.075);
+\draw[fill=white] (6.750,2.370) circle (0.075);
+\draw[fill=white] (7.125,2.619) circle (0.075);
+\draw[fill=white] (7.500,2.877) circle (0.075);
+\draw[fill=white] (7.875,3.140) circle (0.075);
+\draw[fill=white] (8.250,3.409) circle (0.075);
+\draw[fill=white] (8.625,3.681) circle (0.075);
+\draw[fill=white] (9.000,3.917) circle (0.075);
+\draw[fill=white] (0.000,0.000) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (0.375,0.006) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (0.750,0.026) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (1.125,0.058) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (1.500,0.103) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (1.875,0.161) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (2.250,0.231) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (2.625,0.315) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (3.000,0.412) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (3.375,0.523) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (3.750,0.646) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (4.125,0.783) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (4.500,0.934) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (4.875,1.098) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.250,1.276) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (5.625,1.468) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (6.000,1.675) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (6.375,1.896) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (6.750,2.132) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (7.125,2.384) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (7.500,2.650) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (7.875,2.933) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (8.250,3.232) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (8.625,3.547) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw[fill=white] (9.000,3.880) ++(-0.07,-0.07) rectangle +(0.14,0.14);
+\draw (0.000,0.000) -- +(0,0.1); \node[below] at (0.000,0.000) {$0$};
+\draw (4.500,0.000) -- +(0,0.1); \node[below] at (4.500,0.000) {$\pi/2$};
+\draw (9.000,0.000) -- +(0,0.1); \node[below] at (9.000,0.000) {$\pi$};
+\draw (0.000,0.000) -- +(0.1,0); \node[left] at (0.000,0.000) {$0$};
+\draw (0.000,1.667) -- +(0.1,0); \node[left] at (0.000,1.667) {$0.1$};
+\draw (0.000,3.333) -- +(0.1,0); \node[left] at (0.000,3.333) {$0.2$};
+\draw (0.000,5.000) -- +(0.1,0); \node[left] at (0.000,5.000) {$0.3$};
+\node[below] at (4.50,-0.5) {$\theta$};
+\node[rotate=90] at (-1.05,2.50) {decay rate $\times\,M$};
+\end{tikzpicture}
+\caption{Counting statistics: $-\ln|\langle e^{i\theta Q}\rangle|$ per unit length of the cut, multiplied by $M$, against $\theta$. Circles: the model~\eqref{eq:qwz} at mass $-1$. Squares: lowest Landau level. Line: the bound $-\frac12\ln\cos(\theta/4)$ of~\eqref{eq:fcs} with $|C|=1$.}\label{fig:fcs}
+\end{figure}
+
+Two sources of error push in the same direction. A positive temperature and an imperfect detection both add a variance proportional to the area of the square. So for large squares a measured variance below the bound for a claimed $C$ would remain a contradiction. A variance above it proves nothing about the ground state. The temperature must be small compared with the gap, which for flux $1/4$ is $1.53\,J$.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Interacting electrons.} Does a fractional quantum Hall state with Hall conductance $\sigma$ have a least entropy per unit length, in terms of $\sigma$ and a length like $M$? The proof stops at the first step. It follows the levels of a one-particle operator, and the reduced state of an interacting system has none. An inequality between the Hall conductance and the number variance alone may be easier.
+\item \emph{The best constant in natural classes.} The Berry curvature of the extremal model varies strongly with $k$. For the lowest Landau level the ratio is $1.488$, and the smallest ratio we saw is $1.42$. What is the least ratio for one band with constant curvature, or if $M$ is replaced by the mean of $\|\partial_kP(k)\|$ over $k$? Lemma~\ref{lem:speed} compares each level with the maximal speed, and equality forces that speed for almost every $k$ at which a level is present.
+\item \emph{Mobility gap.} With strong disorder the Fermi energy lies in localised states and~\eqref{eq:decay} holds only on average. The trace formula of~\cite{EGS05} survives with a correction, and the levels still fill $(0,1)$~\cite{ACES}. But $[Y,P]$ is no longer bounded, and Step 3 uses its norm. A local form of $M$ is needed.
+\item \emph{Three dimensions.} The cut of a strong topological insulator in three dimensions carries a two-dimensional cone of levels. Is the entropy per unit area at least a constant divided by $M^2$? The change of variables~\eqref{eq:coarea} works on curves. For a cone one also needs a lower bound for the area in momentum space that the levels sweep out, and the speed alone bounds this area only near the centre of the cone.
+\item \emph{Mixed states.} At positive temperature the entropy of a region grows with its volume, and the mutual information or the negativity takes its place. Is there a lower bound that depends on $C$ and tends to~\eqref{eq:S} as the temperature goes to zero? The proof uses $P^2=P$ in~\eqref{eq:TT} and in the splitting into off-diagonal blocks.
+\end{enumerate}
+
+\section*{Code and data availability}
+The programs behind the figures and numbers, and their output, are at
+\begin{center}\small
+\url{https://github.com/yspennstate/least-entanglement-of-a-chern-insulator}.
+\end{center}
+Math Brain, the shared memory of claims and proofs used in this work~\cite{MathBrainRepo}, is at \url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and uses the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y.~Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\begingroup\large
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. Claude Opus 5.6 (Anthropic) proposed the statements and wrote the proofs, the programs and the text. The argument rests on results of other authors. The equality of the bulk and the edge conductance in the form of Elgart, Graf and Schenker~\cite{EGS05} is used in every proof. The question and the models with small entropy are due to Budich, Eisert and Bergholtz~\cite{BEB14}, and the flow of the levels to Fidkowski~\cite{Fid10}, Turner, Zhang and Vishwanath~\cite{TZV10} and Prodan, Hughes and Bernevig~\cite{PHB10}. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt plus 1pt}\fontsize{9}{10.4}\selectfont
+\bibitem{ACES} Y.~Shmalo, \emph{Absolutely continuous entanglement spectrum of two-dimensional topological insulators in a mobility gap}, 2026. \url{https://doi.org/10.5281/zenodo.25608177}
+\bibitem{Aid15} M.~Aidelsburger, M.~Lohse, C.~Schweizer, M.~Atala, J.~T.~Barreiro, S.~Nascimb\`ene, N.~R.~Cooper, I.~Bloch and N.~Goldman, \emph{Measuring the Chern number of Hofstadter bands with ultracold bosonic atoms}, Nature Physics \textbf{11} (2015), 162--166.
+\bibitem{AHB11} A.~Alexandradinata, T.~L.~Hughes and B.~A.~Bernevig, \emph{Trace index and spectral flow in the entanglement spectrum of topological insulators}, Phys. Rev. B \textbf{84} (2011), 195103.
+\bibitem{Bakr09} W.~S.~Bakr, J.~I.~Gillen, A.~Peng, S.~F\"olling and M.~Greiner, \emph{A quantum gas microscope for detecting single atoms in a Hubbard-regime optical lattice}, Nature \textbf{462} (2009), 74--77.
+\bibitem{BEB14} J.~C.~Budich, J.~Eisert and E.~J.~Bergholtz, \emph{Topological insulators with arbitrarily tunable entanglement}, Phys. Rev. B \textbf{89} (2014), 195120.
+\bibitem{CE20} L.~Charles and B.~Estienne, \emph{Entanglement entropy and Berezin--Toeplitz operators}, Comm. Math. Phys. \textbf{376} (2020), 521--554.
+\bibitem{CT73} J.~M.~Combes and L.~Thomas, \emph{Asymptotic behaviour of eigenfunctions for multiparticle Schr\"odinger operators}, Comm. Math. Phys. \textbf{34} (1973), 251--270.
+\bibitem{EG02} P.~Elbau and G.~M.~Graf, \emph{Equality of bulk and edge Hall conductance revisited}, Comm. Math. Phys. \textbf{229} (2002), 415--432.
+\bibitem{EGS05} A.~Elgart, G.~M.~Graf and J.~H.~Schenker, \emph{Equality of the bulk and edge Hall conductances in a mobility gap}, Comm. Math. Phys. \textbf{259} (2005), 185--221.
+\bibitem{Fid10} L.~Fidkowski, \emph{Entanglement spectrum of topological insulators and superconductors}, Phys. Rev. Lett. \textbf{104} (2010), 130502.
+\bibitem{GP13} G.~M.~Graf and M.~Porta, \emph{Bulk-edge correspondence for two-dimensional topological insulators}, Comm. Math. Phys. \textbf{324} (2013), 851--895.
+\bibitem{HS89} B.~Helffer and J.~Sj\"ostrand, \emph{\'Equation de Schr\"odinger avec champ magn\'etique et \'equation de Harper}, in: Schr\"odinger Operators, Lecture Notes in Physics \textbf{345}, Springer, 1989, 118--197.
+\bibitem{Hof76} D.~R.~Hofstadter, \emph{Energy levels and wave functions of Bloch electrons in rational and irrational magnetic fields}, Phys. Rev. B \textbf{14} (1976), 2239--2249.
+\bibitem{HPB11} T.~L.~Hughes, E.~Prodan and B.~A.~Bernevig, \emph{Inversion-symmetric topological insulators}, Phys. Rev. B \textbf{83} (2011), 245132.
+\bibitem{Kato} T.~Kato, \emph{Perturbation Theory for Linear Operators}, 2nd ed., Springer, 1976.
+\bibitem{KRS02} J.~Kellendonk, T.~Richter and H.~Schulz-Baldes, \emph{Edge current channels and Chern numbers in the integer quantum Hall effect}, Rev. Math. Phys. \textbf{14} (2002), 87--119.
+\bibitem{KL09} I.~Klich and L.~Levitov, \emph{Quantum noise as an entanglement meter}, Phys. Rev. Lett. \textbf{102} (2009), 100502.
+\bibitem{KR24} A.~Kruchkov and S.~Ryu, \emph{Bounds on entanglement entropy from quantum geometry}, Phys. Rev. B \textbf{111} (2025), L241111. arXiv:2408.10314
+\bibitem{MS23} K.~Monkman and J.~Sirker, \emph{Entanglement and particle fluctuations of one-dimensional chiral topological insulators}, Phys. Rev. B \textbf{108} (2023), 125116.
+\bibitem{OF24} Y.~Onishi and L.~Fu, \emph{Topological bound on the structure factor}, Phys. Rev. Lett. \textbf{133} (2024), 206602.
+\bibitem{Paul24} N.~Paul, \emph{Area-law entanglement from quantum geometry}, Phys. Rev. B \textbf{109} (2024), 085146.
+\bibitem{Pes03} I.~Peschel, \emph{Calculation of reduced density matrices from correlation functions}, J. Phys. A \textbf{36} (2003), L205--L208.
+\bibitem{PHB10} E.~Prodan, T.~L.~Hughes and B.~A.~Bernevig, \emph{Entanglement spectrum of a disordered topological Chern insulator}, Phys. Rev. Lett. \textbf{105} (2010), 115501.
+\bibitem{QWZ06} X.-L.~Qi, Y.-S.~Wu and S.-C.~Zhang, \emph{Topological quantization of the spin Hall effect in two-dimensional paramagnetic semiconductors}, Phys. Rev. B \textbf{74} (2006), 085308.
+\bibitem{RH06} S.~Ryu and Y.~Hatsugai, \emph{Entanglement entropy and the Berry phase in the solid state}, Phys. Rev. B \textbf{73} (2006), 245115.
+\bibitem{RS09} I.~D.~Rodr\'iguez and G.~Sierra, \emph{Entanglement entropy of integer quantum Hall states}, Phys. Rev. B \textbf{80} (2009), 153303.
+\bibitem{Roy14} R.~Roy, \emph{Band geometry of fractional topological insulators}, Phys. Rev. B \textbf{90} (2014), 165139.
+\bibitem{THY24} P.~M.~Tam, J.~Herzog-Arbeitman and J.~Yu, \emph{Corner charge fluctuation as an observable for quantum geometry and entanglement in two-dimensional insulators}, Phys. Rev. Lett. \textbf{133} (2024), 246603.
+\bibitem{Tho83} D.~J.~Thouless, \emph{Quantization of particle transport}, Phys. Rev. B \textbf{27} (1983), 6083--6087.
+\bibitem{TZV10} A.~M.~Turner, Y.~Zhang and A.~Vishwanath, \emph{Entanglement and inversion symmetry in topological insulators}, Phys. Rev. B \textbf{82} (2010), 241102.
+\bibitem{WCCK25} X.-C.~Wu, K.-L.~Cai, M.~Cheng and P.~Kumar, \emph{Corner charge fluctuations and many-body quantum geometry}, Phys. Rev. B \textbf{111} (2025), 115124.
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}}
+\toprule
+Symbol & Meaning & Section & Defined in\\
+\midrule
+\endhead
+$r=(x,y)$, $X$, $Y$ & site; multiplication by $x$ and by $y$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:setting]{p.~\pageref*{def:setting}}\\\addlinespace[3.5pt]
+$N$ & number of orbitals on a site & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:setting]{p.~\pageref*{def:setting}}\\\addlinespace[3.5pt]
+$P$ & projection onto the occupied states, with blocks $P(r,r')$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:decay]{(\ref*{eq:decay})}\\\addlinespace[3.5pt]
+$c_0$, $\kappa$ & constants in the decay of $P$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:decay]{(\ref*{eq:decay})}\\\addlinespace[3.5pt]
+$C$ & Chern number & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:C]{(\ref*{eq:C})}\\\addlinespace[3.5pt]
+$M$ & norm of $[Y,P]$; for a lattice period, $\max_k\lVert\partial_kP(k)\rVert$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:M]{(\ref*{eq:M})}\\\addlinespace[3.5pt]
+$g_{yy}$ & component of the quantum metric along the cut & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:M]{(\ref*{eq:M})}\\\addlinespace[3.5pt]
+$E$, $T$ & projection onto the half plane $x\ge0$, and $T=EPE$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:T]{p.~\pageref*{def:T}}\\\addlinespace[3.5pt]
+$\lambda$, level & point of the spectrum of $T$ in $(0,1)$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[def:levels]{p.~\pageref*{def:levels}}\\\addlinespace[3.5pt]
+$s(\lambda)$ & entropy of a mode with the occupation $\lambda$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[eq:s]{(\ref*{eq:s})}\\\addlinespace[3.5pt]
+$L$, $y_0$ & length and first point of the window along the cut & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:main]{Thm.~\ref*{thm:main}}\\\addlinespace[3.5pt]
+$f$ & nonnegative continuous function on $(0,1)$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:main]{Thm.~\ref*{thm:main}}\\\addlinespace[3.5pt]
+$a$ & angle of a level, $\lambda=\sin^2a$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:main]{Thm.~\ref*{thm:main}}\\\addlinespace[3.5pt]
+$H$, $\Delta$, $v$ & Hamiltonian, its gap, the norm of $[H,Y]$ & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[cor:entropy]{Cor.~\ref*{cor:entropy}}\\\addlinespace[3.5pt]
+$k$, $P(k)$, $T(k)$ & momentum along the cut, fibres of $P$ and $T$ & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[eq:TT]{(\ref*{eq:TT})}\\\addlinespace[3.5pt]
+$P'$ & projection onto the empty states, $1-P$ & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[def:Pprime]{p.~\pageref*{def:Pprime}}\\\addlinespace[3.5pt]
+$\lambda_j(k)$, $a_j(k)$ & branches of the levels and their angles & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[def:aj]{p.~\pageref*{def:aj}}\\\addlinespace[3.5pt]
+$\nu(a)$, $g$ & number of crossings of the angle $a$; test function of the angle & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[eq:coarea]{(\ref*{eq:coarea})}\\\addlinespace[3.5pt]
+$\Gamma(k)$, $B(k)$ & unitary and self-adjoint families that commute with $E$ & \hyperref[sec:angles]{\S\ref*{sec:angles}} & \hyperref[def:Gamma]{p.~\pageref*{def:Gamma}}\\\addlinespace[3.5pt]
+$c$, $c_n$ & constants that do not depend on $L$ and $y_0$ & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:cn]{p.~\pageref*{def:cn}}\\\addlinespace[3.5pt]
+$h$, $\tilde h$ & smooth function with compact support in $(0,1)$, and its almost analytic extension & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[lem:local]{Lem.~\ref*{lem:local}}\\\addlinespace[3.5pt]
+$z$ & complex number in the resolvents & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[eq:CT]{(\ref*{eq:CT})}\\\addlinespace[3.5pt]
+$\Lambda$, $\rho$, $F$ & switch function; the function with $\rho'=-h/\int h$; difference of two switch functions & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[lem:edge]{Lem.~\ref*{lem:edge}}\\\addlinespace[3.5pt]
+$\psi$, $\psi_p$ & smooth functions with compact support in $(0,1)$ & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:psi]{p.~\pageref*{def:psi}}\\\addlinespace[3.5pt]
+$w$, $w_1$ & $\psi^2\sqrt{\lambda(1-\lambda)}$, and $w/\sqrt{1-\lambda}$ & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[eq:w]{(\ref*{eq:w})}\\\addlinespace[3.5pt]
+$\chi$, $\varphi$, $\chi_L$, $\Lambda_L$ & window and ramp, and the operators at scale $L$ & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:chi]{p.~\pageref*{def:chi}}\\\addlinespace[3.5pt]
+$K_L$ & commutator of $P$ with the ramp, $[P,\Lambda_L]$ & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[eq:K]{(\ref*{eq:K})}\\\addlinespace[3.5pt]
+$U$, $V$ (in Section~\ref{sec:proof}) & partial isometries in the polar decompositions of $PE$ and $P'E$ & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:UV]{p.~\pageref*{def:UV}}\\\addlinespace[3.5pt]
+$R_L$ & remainder in the expansion of $K_L$ & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[eq:KL]{(\ref*{eq:KL})}\\\addlinespace[3.5pt]
+$\eta$, $\eta_1$ & $\psi(\lambda(1-\lambda))^{1/4}$, and $\eta/\sqrt{1-\lambda}$ & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[def:eta]{p.~\pageref*{def:eta}}\\\addlinespace[3.5pt]
+$\lVert\cdot\rVert_2$ & Hilbert--Schmidt norm & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[eq:HS]{(\ref*{eq:HS})}\\\addlinespace[3.5pt]
+$b$, $\alpha$, $M_*$ & shift of the coordinate $y$, its slope in $x$, and the least norm & \hyperref[sec:proof]{\S\ref*{sec:proof}} & \hyperref[eq:Mstar]{(\ref*{eq:Mstar})}\\\addlinespace[3.5pt]
+$D$ & off-diagonal block of the commutator, $P'[Y,P]P$ & \hyperref[sec:cons]{\S\ref*{sec:cons}} & \hyperref[eq:sylvester]{(\ref*{eq:sylvester})}\\\addlinespace[3.5pt]
+$\Omega$, $T_\Omega$ & the square $[0,L)^2$, and the restriction of $P$ to it & \hyperref[sec:cons]{\S\ref*{sec:cons}} & \hyperref[eq:perim]{(\ref*{eq:perim})}\\\addlinespace[3.5pt]
+$M_X$, $M_Y$, $\mathcal L$ & norms of $[X,P]$ and $[Y,P]$; $\mathcal L=2L/M_X+2L/M_Y$ & \hyperref[sec:cons]{\S\ref*{sec:cons}} & \hyperref[eq:perim]{(\ref*{eq:perim})}\\\addlinespace[3.5pt]
+$Q$, $\varrho$ & number of particles in $\Omega$, and reduced state of $\Omega$ & \hyperref[sec:cons]{\S\ref*{sec:cons}} & \hyperref[def:Q]{p.~\pageref*{def:Q}}\\\addlinespace[3.5pt]
+$S$, $S_2$, $S_\infty$ & entropy and two R\'enyi entropies & \hyperref[sec:cons]{\S\ref*{sec:cons}} & \hyperref[def:Q]{p.~\pageref*{def:Q}}\\\addlinespace[3.5pt]
+$G$ & Catalan's constant & \hyperref[sec:cons]{\S\ref*{sec:cons}} & \hyperref[eq:Sinf]{(\ref*{eq:Sinf})}\\\addlinespace[3.5pt]
+$\theta$ & counting angle & \hyperref[sec:cons]{\S\ref*{sec:cons}} & \hyperref[eq:fcs]{(\ref*{eq:fcs})}\\\addlinespace[3.5pt]
+$f_0$, $u$ & function that belongs to a quantity; parameter in an integral & \hyperref[sec:cons]{\S\ref*{sec:cons}} & \hyperref[def:f0]{p.~\pageref*{def:f0}}\\\addlinespace[3.5pt]
+$\varepsilon$ & entanglement energy $\ln((1-\lambda)/\lambda)$ & \hyperref[sec:cons]{\S\ref*{sec:cons}} & \hyperref[def:eps]{p.~\pageref*{def:eps}}\\\addlinespace[3.5pt]
+$P_\uparrow$, $P_\downarrow$, $C_\uparrow$, $C_\downarrow$ & projections and Chern numbers of the two spins & \hyperref[sec:cons]{\S\ref*{sec:cons}} & \hyperref[eq:energy]{(\ref*{eq:energy})}\\\addlinespace[3.5pt]
+$P(t)$, $t_1$, $S(t)$, $\omega$ & loop of projections, its duration, entropy of the half chain, bound on the speed & \hyperref[sec:cons]{\S\ref*{sec:cons}} & \hyperref[eq:pump]{(\ref*{eq:pump})}\\\addlinespace[3.5pt]
+$\beta(k)$, $\xi_x(k)$ & angle and occupied states of the extremal model & \hyperref[sec:sharp]{\S\ref*{sec:sharp}} & \hyperref[eq:pumpstates]{(\ref*{eq:pumpstates})}\\\addlinespace[3.5pt]
+$\zeta_x$, $\zeta'_x$ & the two orbitals at the position $x$ & \hyperref[sec:sharp]{\S\ref*{sec:sharp}} & \hyperref[def:beta]{p.~\pageref*{def:beta}}\\\addlinespace[3.5pt]
+$\delta$ & small positive number & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[thm:sharp]{Thm.~\ref*{thm:sharp}}\\\addlinespace[3.5pt]
+$H_p$, $P_p$, $T_p$ & Hamiltonians of finite range that approximate the extremal model & \hyperref[sec:sharp]{\S\ref*{sec:sharp}} & \hyperref[eq:pumpstates]{(\ref*{eq:pumpstates})}\\\addlinespace[3.5pt]
+$\ell$ & magnetic length & \hyperref[sec:num]{\S\ref*{sec:num}} & \hyperref[def:ell]{p.~\pageref*{def:ell}}\\\addlinespace[3.5pt]
+$k_x$, $k_y$, $\sigma_x$, $\sigma_y$, $\sigma_z$, $m$ & momenta, Pauli matrices and mass & \hyperref[sec:num]{\S\ref*{sec:num}} & \hyperref[eq:qwz]{(\ref*{eq:qwz})}\\\addlinespace[3.5pt]
+$\mu$, $s_\mu$, $c_\mu$, $\gamma$ & width, functions and angle in the model with small entropy & \hyperref[sec:num]{\S\ref*{sec:num}} & \hyperref[eq:beb]{(\ref*{eq:beb})}\\\addlinespace[3.5pt]
+$q$, $J$ & the flux is the fraction $1/q$ of a flux quantum; hopping amplitude & \hyperref[sec:num]{\S\ref*{sec:num}} & \hyperref[def:hof]{p.~\pageref*{def:hof}}\\\addlinespace[3.5pt]
+$W$, $U_1$ & strength of the disorder; $e^{2\pi iY/14}$ on the torus & \hyperref[sec:num]{\S\ref*{sec:num}} & \hyperref[def:W]{p.~\pageref*{def:W}}\\\addlinespace[3.5pt]
+$V$ (in Section~\ref{sec:exp}) & number variance per unit length of the boundary & \hyperref[sec:exp]{\S\ref*{sec:exp}} & \hyperref[eq:upper]{(\ref*{eq:upper})}\\\addlinespace[3.5pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\end{document}
